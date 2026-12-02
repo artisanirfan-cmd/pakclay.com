@@ -12,7 +12,7 @@ import { createClient } from "@supabase/supabase-js"
 interface CategorySpec {
   name: string
   slug: string
-  parentSlug: string
+  parentSlug: string | null // null = top-level category
   sort_order: number
 }
 
@@ -20,6 +20,7 @@ const SEED: CategorySpec[] = [
   { name: "Clay Roof Tiles", slug: "clay-roof-tiles", parentSlug: "roof-tiles", sort_order: 1 },
   { name: "Ceramic Roof Tiles", slug: "ceramic-roof-tiles", parentSlug: "roof-tiles", sort_order: 2 },
   { name: "Brick Roof Tiles", slug: "brick-roof-tiles", parentSlug: "roof-tiles", sort_order: 3 },
+  { name: "Wall Niches", slug: "wall-niches", parentSlug: null, sort_order: 20 },
 ]
 
 export async function ensureCategories(): Promise<number> {
@@ -31,12 +32,16 @@ export async function ensureCategories(): Promise<number> {
   for (const spec of SEED) {
     const { data: existing } = await db.from("categories").select("id").eq("slug", spec.slug).maybeSingle()
     if (existing) continue
-    const { data: parent } = await db.from("categories").select("id").eq("slug", spec.parentSlug).maybeSingle()
-    if (!parent) continue
+    let parentId: string | null = null
+    if (spec.parentSlug) {
+      const { data: parent } = await db.from("categories").select("id").eq("slug", spec.parentSlug).maybeSingle()
+      if (!parent) continue
+      parentId = parent.id
+    }
     const { error } = await db.from("categories").insert({
       name: spec.name,
       slug: spec.slug,
-      parent_id: parent.id,
+      parent_id: parentId,
       sort_order: spec.sort_order,
     })
     if (error) console.error("[ensure-categories]", spec.slug, error.message)
