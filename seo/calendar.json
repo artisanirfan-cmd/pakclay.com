@@ -994,7 +994,7 @@
       "khaprail tiles manufacturer"
     ],
     "intent": "commercial",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 30,
@@ -1008,6 +1008,6 @@
       "terracotta tiles pakistan"
     ],
     "intent": "commercial",
-    "status": "planned"
+    "status": "queued"
   }
 ]
