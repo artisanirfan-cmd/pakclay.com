@@ -5,21 +5,26 @@ import { JsonLd } from "@/components/seo/json-ld"
 import { useCategories } from "@/hooks/use-categories"
 import { getCategoryAncestors } from "@/lib/category-tree"
 import { breadcrumbJsonLd, productFaqJsonLd, productJsonLd } from "@/lib/seo/json-ld"
-import { MarkdownContent } from "@/components/blog/markdown-content"
 import { FaqAccordion } from "@/components/blog/faq-accordion"
+import { CheckIcon, MapPinIcon } from "lucide-react"
+import { ProductStory, type StoryCard } from "@/components/pdp/product-story"
+import { SectionNav } from "@/components/pdp/section-nav"
+import { splitDescription } from "@/lib/pdp/description-sections"
+import { useScrollSpy, useStickyHeaderHeight } from "@/hooks/use-scroll-spy"
 import { shareImage } from "@/lib/seo/image"
 import { cleanText, truncateAtWord } from "@/lib/seo/text"
-import { lazy, Suspense } from "react"
+import { lazy, Suspense, useMemo } from "react"
 import { Link, useParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Gallery } from "@/components/pdp/gallery"
-import { SpecBlock } from "@/components/pdp/spec-block"
+import { dedupeImages } from "@/lib/pdp/images"
 import { AiSummaryCard } from "@/components/pdp/ai-summary-card"
 import { CompareTable } from "@/components/pdp/compare-table"
 import { SampleRequestDialog } from "@/components/pdp/sample-request-dialog"
 import { ProductRail } from "@/components/shared/product-rail"
 import { useProduct } from "@/hooks/use-product"
+import type { ProductDetail as ProductDetailData } from "@/types/product"
 import { useRelatedProducts } from "@/hooks/use-related-products"
 import { useComparableProducts } from "@/hooks/use-comparable-products"
 import { useExploreProducts } from "@/hooks/use-explore-products"
@@ -29,6 +34,34 @@ import { useExploreProducts } from "@/hooks/use-explore-products"
 const DownloadSpecSheetButton = lazy(() =>
   import("@/components/shared/download-spec-sheet-button").then((m) => ({ default: m.DownloadSpecSheetButton }))
 )
+
+// Story cards: the description's lead + each "## section" (only when the
+// description is real copy), with the spec table placed after the
+// "where it works" card (or at the end). Pure function of the product so the
+// scroll-spy hook can know the section ids before the page renders.
+function buildStory(product: ProductDetailData) {
+  const fullDescription = cleanText(product.description)
+  const productFaqCount = (product.seo?.faqs ?? []).filter((f) => f && f.q && f.a).length
+  const hasSpecs = [
+    product.brand, product.merchant, product.category_name, product.availability, product.sku,
+    product.manufacturer, product.size, product.thickness, product.finish, product.country_of_origin,
+  ].some(Boolean)
+  const { lead, sections } = fullDescription ? splitDescription(product.description) : { lead: "", sections: [] }
+  const storyCards: StoryCard[] = []
+  if (lead) storyCards.push({ id: "about", label: "About", kind: "lead", markdown: lead })
+  const usesIndex = sections.findIndex((s) => s.tiles.length > 0 || /where|use|works/i.test(s.title))
+  sections.forEach((section, i) => {
+    storyCards.push({ id: section.id, label: section.title, kind: "section", section })
+    if (hasSpecs && i === usesIndex) storyCards.push({ id: "specs", label: "Specs", kind: "specs" })
+  })
+  if (hasSpecs && usesIndex === -1) storyCards.push({ id: "specs", label: "Specs", kind: "specs" })
+  const galleryImages = dedupeImages(product.cover_image_url, product.product_images)
+  const navItems = [
+    ...storyCards.map((c) => ({ id: c.id, label: c.label })),
+    ...(productFaqCount > 0 ? [{ id: "faq", label: "FAQ" }] : []),
+  ]
+  return { storyCards, galleryImages, navItems }
+}
 
 // /products/[slug] — product detail page (05-PDP-SPEC.md, Store.com
 // reference pattern): single photo + one thumbnail, title + price, spec
@@ -42,6 +75,9 @@ export function ProductDetail() {
   const comparableProducts = useComparableProducts(product?.category_id ?? null, product?.id ?? "")
   const exploreProducts = useExploreProducts(product?.id ?? "")
   const { categories } = useCategories()
+  const story = useMemo(() => (product ? buildStory(product) : null), [product])
+  const headerHeight = useStickyHeaderHeight()
+  const activeSection = useScrollSpy(story?.navItems.map((i) => i.id) ?? [])
 
   // Real fields only: a product whose description is still placeholder copy
   // (cleanText() returns "") gets a description built from its real name,
@@ -116,24 +152,35 @@ export function ProductDetail() {
     .filter((f) => f && f.q && f.a)
     .map((f, i) => ({ id: `faq-${i}`, question: f.q, answer: f.a, sort_order: i + 1 }))
   const shortDescription = truncateAtWord(fullDescription, 200)
-  const factChips = [product.size, product.finish, product.thickness, product.country_of_origin ? `Made in ${product.country_of_origin}` : null].filter(
-    (v): v is string => !!v,
-  )
-  const hasSpecs = [
-    product.brand, product.merchant, product.category_name, product.availability, product.sku,
-    product.manufacturer, product.size, product.thickness, product.finish, product.country_of_origin,
-  ].some(Boolean)
+
+  // Hero chips: real fields only (attributes, category, size/finish, origin).
+  const factChips = Array.from(
+    new Set(
+      [
+        ...product.product_attributes.map((a) => a.value),
+        product.category_name,
+        product.size,
+        product.finish,
+        product.thickness,
+        product.country_of_origin ? `Made in ${product.country_of_origin}` : null,
+      ].filter((v): v is string => !!v && v.trim().length > 0),
+    ),
+  ).slice(0, 5)
+
+  const { storyCards, galleryImages } = story ?? { storyCards: [], galleryImages: [] }
+  const navItems = story?.navItems ?? []
 
   return (
     <main className="flex-1">
       <JsonLd data={[productJsonLd(product), breadcrumbJsonLd(productCrumbs), productFaqJsonLd(productFaqs)]} />
-      {/* Hero: photo panel + info panel (Option B redesign, 2026-11-05). */}
-      <section className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="bg-muted px-4 py-6 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
+      {/* Hero: photo panel + info panel (2026-12-04 redesign: summary first). */}
+      <section className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="min-w-0 bg-muted px-4 py-6 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
           <Gallery
             productName={product.name}
             coverImageUrl={product.cover_image_url}
             productImages={product.product_images}
+            heroAlt={product.seo?.image_alt}
           />
         </div>
 
@@ -161,16 +208,30 @@ export function ProductDetail() {
             )}
           </div>
 
-          {shortDescription && <p className="max-w-prose text-lg leading-relaxed text-muted-foreground">{shortDescription}</p>}
-
           {factChips.length > 0 && (
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2" aria-label="Key facts">
               {factChips.map((chip) => (
-                <li key={chip} className="rounded-full bg-background px-4 py-2 text-sm font-medium text-foreground">
+                <li
+                  key={chip}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2 text-sm font-semibold text-foreground"
+                >
+                  {chip.startsWith("Made in") ? (
+                    <MapPinIcon className="size-4 text-primary" aria-hidden="true" />
+                  ) : (
+                    <CheckIcon className="size-4 text-primary" aria-hidden="true" />
+                  )}
                   {chip}
                 </li>
               ))}
             </ul>
+          )}
+
+          {/* The first thing a visitor reads: the cached AI summary (clearly
+              labelled), or the opening of the description when none exists. */}
+          {product.ai_summary ? (
+            <AiSummaryCard summary={product.ai_summary} variant="hero" />
+          ) : (
+            shortDescription && <p className="max-w-prose text-lg leading-relaxed text-foreground/80">{shortDescription}</p>
           )}
 
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -185,33 +246,63 @@ export function ProductDetail() {
               <DownloadSpecSheetButton product={product} />
             </Suspense>
           </div>
+
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground/75">
+            {["Clay tile maker since 1982", "Showrooms in Lahore & Islamabad", "Free samples on WhatsApp"].map((line) => (
+              <li key={line} className="inline-flex items-center gap-1.5">
+                <CheckIcon className="size-4 text-primary" aria-hidden="true" />
+                {line}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* About + specification (only the parts that have real content). */}
-      {(fullDescription || product.ai_summary || hasSpecs) && (
-        <section className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-20">
-          {(fullDescription || product.ai_summary) && (
-            <div className="flex flex-col gap-5">
-              <h2 className="font-heading text-3xl font-semibold">About this tile</h2>
-              {fullDescription && <MarkdownContent className="text-muted-foreground">{product.description ?? ""}</MarkdownContent>}
-              {product.ai_summary && <AiSummaryCard summary={product.ai_summary} />}
-            </div>
-          )}
-          {hasSpecs && (
-            <div className="flex flex-col gap-4">
-              <h2 className="font-heading text-3xl font-semibold">Specification</h2>
-              <div className="rounded-2xl border border-border px-5 py-2 text-base">
-                <SpecBlock product={product} />
-              </div>
-            </div>
-          )}
-        </section>
+      <SectionNav
+        productId={product.id}
+        productName={product.name}
+        items={navItems}
+        activeId={activeSection}
+        top={headerHeight}
+      />
+
+      {storyCards.length > 0 ? (
+        <ProductStory
+          product={product}
+          cards={storyCards}
+          images={galleryImages}
+          activeId={activeSection}
+          stickyTop={headerHeight + 64}
+        />
+      ) : (
+        product.ai_summary && (
+          <section className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
+            <AiSummaryCard summary={product.ai_summary} />
+          </section>
+        )
       )}
 
       {productFaqs.length > 0 && (
-        <section className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
-          <FaqAccordion faqs={productFaqs} />
+        <section
+          id="faq"
+          className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 lg:py-20"
+          style={{ scrollMarginTop: headerHeight + 80 }}
+        >
+          <div className="flex flex-col items-start gap-4">
+            <h2 className="font-heading text-3xl font-bold sm:text-4xl">Questions buyers ask</h2>
+            <p className="text-lg text-foreground/75">
+              Can't find your answer? Our team replies on WhatsApp, Monday to Saturday.
+            </p>
+            <SampleRequestDialog
+              productId={product.id}
+              productName={product.name}
+              label="Ask a question"
+              triggerClassName="h-12 px-6 text-base"
+            />
+          </div>
+          <div className="border-t border-border [&_[data-slot=accordion-content]]:text-base [&_[data-slot=accordion-content]]:leading-relaxed [&_[data-slot=accordion-trigger]]:py-5 [&_[data-slot=accordion-trigger]]:text-lg [&_[data-slot=accordion-trigger]]:font-semibold">
+            <FaqAccordion faqs={productFaqs} withHeading={false} openFirst />
+          </div>
         </section>
       )}
 

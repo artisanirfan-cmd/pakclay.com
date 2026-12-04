@@ -19,12 +19,19 @@ interface SampleRequestDialogProps {
   productName: string
   /** Trigger button text (default "Get a Sample"). */
   label?: string
+  /** Trigger button classes (default: the large hero size). */
+  triggerClassName?: string
 }
 
 // "Get a Sample" (05-PDP-SPEC.md): captures name/phone/message, logs to the
 // `sample_inquiries` table, then opens the same WhatsApp deep-link pattern
 // used elsewhere on the site (src/lib/whatsapp.ts).
-export function SampleRequestDialog({ productId, productName, label = "Get a Sample" }: SampleRequestDialogProps) {
+export function SampleRequestDialog({
+  productId,
+  productName,
+  label = "Get a Sample",
+  triggerClassName = "h-14 px-7 text-lg",
+}: SampleRequestDialogProps) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
@@ -51,7 +58,7 @@ export function SampleRequestDialog({ productId, productName, label = "Get a Sam
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button size="lg" className="h-14 px-7 text-lg" />}>
+      <DialogTrigger render={<Button size="lg" className={triggerClassName} />}>
         {label}
       </DialogTrigger>
       <DialogContent>
