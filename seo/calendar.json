@@ -1023,7 +1023,7 @@
       "khaprail tiles in pakistan"
     ],
     "intent": "commercial",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 31,
@@ -1031,14 +1031,14 @@
     "slot": 2,
     "city": "Lahore",
     "cluster": "price",
-    "title": "Khaprail Tiles Price in Lahore: What Sets the Rate and How to Get a Quote",
+    "title": "Khaprail Tiles Price in Lahore: What Sets the Rate",
     "primary_keyword": "khaprail tiles price in lahore",
     "secondary_keywords": [
       "khaprail tile rate lahore",
       "khaprail tile price in pakistan"
     ],
     "intent": "transactional",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 31,
@@ -1052,7 +1052,7 @@
       "khaprail tiles in pakistan"
     ],
     "intent": "commercial",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 32,

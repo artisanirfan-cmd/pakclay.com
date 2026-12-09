@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-09",
   "note": "One primary keyword per page. Product rows are added when a product SEO pack is written. Volumes: none measured (no tool); verify in Search Console.",
-  "count": 938,
+  "count": 945,
   "rows": [
     {
       "keyword": "best khaprail tiles in lahore",
@@ -12196,6 +12196,97 @@
       "source": "research",
       "volume": "no volume data",
       "added": "2026-12-04"
+    },
+    {
+      "keyword": "khaprail tiles in sialkot",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-sialkot-types-climate-fit-and-how-to-order",
+      "priority": "P1",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-09"
+    },
+    {
+      "keyword": "khaprail tile in sialkot",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-sialkot-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-09"
+    },
+    {
+      "keyword": "khaprail tiles in pakistan",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-sialkot-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-09"
+    },
+    {
+      "keyword": "khaprail tiles price in lahore",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-lahore-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P1",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-09"
+    },
+    {
+      "keyword": "khaprail tile rate lahore",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-lahore-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-09"
+    },
+    {
+      "keyword": "khaprail tile price in pakistan",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-lahore-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-09"
+    },
+    {
+      "keyword": "khaprail tile in pakistan",
+      "group": "pillar",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tile-in-pakistan-the-complete-guide-to-clay-roof-tiles",
+      "priority": "P1",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-09"
     }
   ]
 }
