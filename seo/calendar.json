@@ -1009,5 +1009,887 @@
     ],
     "intent": "commercial",
     "status": "queued"
+  },
+  {
+    "day": 31,
+    "date": "2026-12-10",
+    "slot": 1,
+    "city": "Sialkot",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Sialkot: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in sialkot",
+    "secondary_keywords": [
+      "khaprail tile in sialkot",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 31,
+    "date": "2026-12-10",
+    "slot": 2,
+    "city": "Lahore",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Lahore: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in lahore",
+    "secondary_keywords": [
+      "khaprail tile rate lahore",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 31,
+    "date": "2026-12-10",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "pillar",
+    "title": "Khaprail Tile in Pakistan: The Complete Guide to Clay Roof Tiles",
+    "primary_keyword": "khaprail tile in pakistan",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 32,
+    "date": "2026-12-11",
+    "slot": 1,
+    "city": "Quetta",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Quetta: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in quetta",
+    "secondary_keywords": [
+      "khaprail tile in quetta",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 32,
+    "date": "2026-12-11",
+    "slot": 2,
+    "city": "Karachi",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Karachi: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in karachi",
+    "secondary_keywords": [
+      "khaprail tile rate karachi",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 32,
+    "date": "2026-12-11",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "product-guide",
+    "title": "Khaprail Tiles Sizes and Profiles: How to Read a Tile Spec",
+    "primary_keyword": "khaprail tiles sizes",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 33,
+    "date": "2026-12-12",
+    "slot": 1,
+    "city": "Hyderabad",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Hyderabad: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in hyderabad",
+    "secondary_keywords": [
+      "khaprail tile in hyderabad",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 33,
+    "date": "2026-12-12",
+    "slot": 2,
+    "city": "Islamabad",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Islamabad: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in islamabad",
+    "secondary_keywords": [
+      "khaprail tile rate islamabad",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 33,
+    "date": "2026-12-12",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "use-case",
+    "title": "Khaprail Tiles Design for House Roofs: Ideas That Suit Pakistani Homes",
+    "primary_keyword": "khaprail tiles design for house",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 34,
+    "date": "2026-12-13",
+    "slot": 1,
+    "city": "Sargodha",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Sargodha: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in sargodha",
+    "secondary_keywords": [
+      "khaprail tile in sargodha",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 34,
+    "date": "2026-12-13",
+    "slot": 2,
+    "city": "Peshawar",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Peshawar: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in peshawar",
+    "secondary_keywords": [
+      "khaprail tile rate peshawar",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 34,
+    "date": "2026-12-13",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "comparison",
+    "title": "Khaprail Roof vs RCC Slab Roof: Which Is Right for Your House?",
+    "primary_keyword": "khaprail roof vs rcc slab roof",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 35,
+    "date": "2026-12-14",
+    "slot": 1,
+    "city": "Bahawalpur",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Bahawalpur: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in bahawalpur",
+    "secondary_keywords": [
+      "khaprail tile in bahawalpur",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 35,
+    "date": "2026-12-14",
+    "slot": 2,
+    "city": "Multan",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Multan: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in multan",
+    "secondary_keywords": [
+      "khaprail tile rate multan",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 35,
+    "date": "2026-12-14",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "use-case",
+    "title": "Khaprail Tiles for Farmhouses: Roofs That Match the Setting",
+    "primary_keyword": "khaprail tiles for farmhouse",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 36,
+    "date": "2026-12-15",
+    "slot": 1,
+    "city": "Gujrat",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Gujrat: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in gujrat",
+    "secondary_keywords": [
+      "khaprail tile in gujrat",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 36,
+    "date": "2026-12-15",
+    "slot": 2,
+    "city": "Faisalabad",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Faisalabad: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in faisalabad",
+    "secondary_keywords": [
+      "khaprail tile rate faisalabad",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 36,
+    "date": "2026-12-15",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "use-case",
+    "title": "Khaprail Tiles for Restaurants and Cafes: Roofs With Character",
+    "primary_keyword": "khaprail tiles for restaurants",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 37,
+    "date": "2026-12-16",
+    "slot": 1,
+    "city": "Murree",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Murree: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in murree",
+    "secondary_keywords": [
+      "khaprail tile in murree",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 37,
+    "date": "2026-12-16",
+    "slot": 2,
+    "city": "Rawalpindi",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Rawalpindi: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in rawalpindi",
+    "secondary_keywords": [
+      "khaprail tile rate rawalpindi",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 37,
+    "date": "2026-12-16",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "use-case",
+    "title": "Khaprail Tiles for Hotels and Resorts in Pakistan",
+    "primary_keyword": "khaprail tiles for hotels and resorts",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 38,
+    "date": "2026-12-17",
+    "slot": 1,
+    "city": "Abbottabad",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Abbottabad: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in abbottabad",
+    "secondary_keywords": [
+      "khaprail tile in abbottabad",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 38,
+    "date": "2026-12-17",
+    "slot": 2,
+    "city": "Quetta",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Quetta: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in quetta",
+    "secondary_keywords": [
+      "khaprail tile rate quetta",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 38,
+    "date": "2026-12-17",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "informational",
+    "title": "Khaprail Tiles for Rainy Areas: Slope, Overlap and Drainage",
+    "primary_keyword": "khaprail tiles for rainy areas",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 39,
+    "date": "2026-12-18",
+    "slot": 1,
+    "city": "Sukkur",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Sukkur: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in sukkur",
+    "secondary_keywords": [
+      "khaprail tile in sukkur",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 39,
+    "date": "2026-12-18",
+    "slot": 2,
+    "city": "Gujranwala",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Gujranwala: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in gujranwala",
+    "secondary_keywords": [
+      "khaprail tile rate gujranwala",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 39,
+    "date": "2026-12-18",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "how-to",
+    "title": "Khaprail Roof Insulation and Underlay: What Goes Under the Tiles",
+    "primary_keyword": "khaprail roof insulation",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 40,
+    "date": "2026-12-19",
+    "slot": 1,
+    "city": "Sahiwal",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Sahiwal: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in sahiwal",
+    "secondary_keywords": [
+      "khaprail tile in sahiwal",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 40,
+    "date": "2026-12-19",
+    "slot": 2,
+    "city": "Sialkot",
+    "cluster": "price",
+    "title": "Khaprail Tiles Price in Sialkot: What Sets the Rate and How to Get a Quote",
+    "primary_keyword": "khaprail tiles price in sialkot",
+    "secondary_keywords": [
+      "khaprail tile rate sialkot",
+      "khaprail tile price in pakistan"
+    ],
+    "intent": "transactional",
+    "status": "planned"
+  },
+  {
+    "day": 40,
+    "date": "2026-12-19",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "informational",
+    "title": "How Long Do Khaprail Tiles Last? What Affects the Life of a Clay Roof",
+    "primary_keyword": "how long do khaprail tiles last",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 41,
+    "date": "2026-12-20",
+    "slot": 1,
+    "city": "Sheikhupura",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Sheikhupura: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in sheikhupura",
+    "secondary_keywords": [
+      "khaprail tile in sheikhupura",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 41,
+    "date": "2026-12-20",
+    "slot": 2,
+    "city": "Lahore",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Supplier in Lahore: Maker or Trader? How to Choose",
+    "primary_keyword": "khaprail tiles supplier in lahore",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 41,
+    "date": "2026-12-20",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "use-case",
+    "title": "Khaprail Tiles for Boundary Walls, Gates and Parapets",
+    "primary_keyword": "khaprail tiles for boundary wall",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 42,
+    "date": "2026-12-21",
+    "slot": 1,
+    "city": "Rahim Yar Khan",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Rahim Yar Khan: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in rahim yar khan",
+    "secondary_keywords": [
+      "khaprail tile in rahim yar khan",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 42,
+    "date": "2026-12-21",
+    "slot": 2,
+    "city": "Karachi",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Supplier for Karachi: Ordering from a Lahore Manufacturer",
+    "primary_keyword": "khaprail tiles supplier in karachi",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 42,
+    "date": "2026-12-21",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "comparison",
+    "title": "Khaprail Tiles vs Metal Roof Sheets: Heat, Noise and Look",
+    "primary_keyword": "khaprail tiles vs metal roof",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 43,
+    "date": "2026-12-22",
+    "slot": 1,
+    "city": "Dera Ghazi Khan",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Dera Ghazi Khan: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in dera ghazi khan",
+    "secondary_keywords": [
+      "khaprail tile in dera ghazi khan",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 43,
+    "date": "2026-12-22",
+    "slot": 2,
+    "city": "Islamabad",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Supplier in Islamabad: Showroom, Samples and Orders",
+    "primary_keyword": "khaprail tiles supplier in islamabad",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 43,
+    "date": "2026-12-22",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "conversion",
+    "title": "How to Get a Khaprail Tile Quote: A Checklist for Homeowners",
+    "primary_keyword": "khaprail tile quote checklist",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 44,
+    "date": "2026-12-23",
+    "slot": 1,
+    "city": "Jhelum",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Jhelum: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in jhelum",
+    "secondary_keywords": [
+      "khaprail tile in jhelum",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 44,
+    "date": "2026-12-23",
+    "slot": 2,
+    "city": "Rawalpindi",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Dealers in Rawalpindi: What to Ask Before You Buy",
+    "primary_keyword": "khaprail tiles dealers in rawalpindi",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 44,
+    "date": "2026-12-23",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "conversion",
+    "title": "Free Khaprail Tile Sample: How Pak Clay Sample Requests Work",
+    "primary_keyword": "khaprail tiles free sample",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 45,
+    "date": "2026-12-24",
+    "slot": 1,
+    "city": "Mardan",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Mardan: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in mardan",
+    "secondary_keywords": [
+      "khaprail tile in mardan",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 45,
+    "date": "2026-12-24",
+    "slot": 2,
+    "city": "Faisalabad",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Supplier in Faisalabad: Direct from the Manufacturer",
+    "primary_keyword": "khaprail tiles supplier in faisalabad",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 45,
+    "date": "2026-12-24",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "how-to",
+    "title": "Best Season to Build a Khaprail Roof in Pakistan",
+    "primary_keyword": "best time to build khaprail roof",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 46,
+    "date": "2026-12-25",
+    "slot": 1,
+    "city": "Muzaffarabad",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Muzaffarabad: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in muzaffarabad",
+    "secondary_keywords": [
+      "khaprail tile in muzaffarabad",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 46,
+    "date": "2026-12-25",
+    "slot": 2,
+    "city": "Multan",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Supplier in Multan: Delivery, Samples and Quotes",
+    "primary_keyword": "khaprail tiles supplier in multan",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 46,
+    "date": "2026-12-25",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "how-to",
+    "title": "Hiring a Khaprail Roof Contractor: What to Ask and Check",
+    "primary_keyword": "khaprail roof contractor",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 47,
+    "date": "2026-12-26",
+    "slot": 1,
+    "city": "Kasur",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Kasur: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in kasur",
+    "secondary_keywords": [
+      "khaprail tile in kasur",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 47,
+    "date": "2026-12-26",
+    "slot": 2,
+    "city": "Peshawar",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Supplier in Peshawar and Khyber Pakhtunkhwa",
+    "primary_keyword": "khaprail tiles supplier in peshawar",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 47,
+    "date": "2026-12-26",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "use-case",
+    "title": "Khaprail Tiles for Modern Villas: Mixing Clay Roofs With Contemporary Design",
+    "primary_keyword": "khaprail tiles for villas",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "informational",
+    "status": "planned"
+  },
+  {
+    "day": 48,
+    "date": "2026-12-27",
+    "slot": 1,
+    "city": "Okara",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Okara: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in okara",
+    "secondary_keywords": [
+      "khaprail tile in okara",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 48,
+    "date": "2026-12-27",
+    "slot": 2,
+    "city": "Pakistan",
+    "cluster": "supplier",
+    "title": "Terracotta Tiles Manufacturer in Pakistan: What to Check Before You Order",
+    "primary_keyword": "terracotta tiles manufacturer in pakistan",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 48,
+    "date": "2026-12-27",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "urdu",
+    "title": "خپریل ٹائل کی قیمت اور خریداری کی گائیڈ",
+    "primary_keyword": "خپریل ٹائل",
+    "secondary_keywords": [
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 49,
+    "date": "2026-12-28",
+    "slot": 1,
+    "city": "Larkana",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Larkana: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in larkana",
+    "secondary_keywords": [
+      "khaprail tile in larkana",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 49,
+    "date": "2026-12-28",
+    "slot": 2,
+    "city": "Lahore",
+    "cluster": "supplier",
+    "title": "Clay Roof Tile Factory in Lahore: How a Manufacturer Differs from a Trader",
+    "primary_keyword": "clay roof tile factory lahore",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 49,
+    "date": "2026-12-28",
+    "slot": 3,
+    "city": "Punjab",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Wholesale in Punjab: Bulk Orders for Contractors and Builders",
+    "primary_keyword": "khaprail tiles wholesale punjab",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 50,
+    "date": "2026-12-29",
+    "slot": 1,
+    "city": "Swat",
+    "cluster": "city-product",
+    "title": "Khaprail Tiles in Mingora and Swat: Types, Climate Fit and How to Order",
+    "primary_keyword": "khaprail tiles in swat",
+    "secondary_keywords": [
+      "khaprail tile in swat",
+      "khaprail tiles in pakistan"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 50,
+    "date": "2026-12-29",
+    "slot": 2,
+    "city": "Pakistan",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Manufacturer in Pakistan: A Buyer's Checklist",
+    "primary_keyword": "khaprail tiles manufacturer in pakistan",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
+  },
+  {
+    "day": 50,
+    "date": "2026-12-29",
+    "slot": 3,
+    "city": "Sindh",
+    "cluster": "supplier",
+    "title": "Khaprail Tiles Supplier for Sindh: Karachi, Hyderabad and Sukkur Orders",
+    "primary_keyword": "khaprail tiles supplier in sindh",
+    "secondary_keywords": [
+      "khaprail tile in pakistan",
+      "khaprail tiles manufacturer"
+    ],
+    "intent": "commercial",
+    "status": "planned"
   }
 ]
