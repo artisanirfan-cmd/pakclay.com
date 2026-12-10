@@ -12287,6 +12287,71 @@
       "source": "calendar",
       "volume": "no volume data",
       "added": "2026-12-09"
+    },
+    {
+      "keyword": "khaprail tiles in quetta",
+      "group": "city",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-quetta-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-10"
+    },
+    {
+      "keyword": "khaprail tile in quetta",
+      "group": "city",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-quetta-types-climate-fit-and-how-to-order",
+      "priority": "P3",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-10"
+    },
+    {
+      "keyword": "khaprail tiles price in karachi",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-karachi-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-10"
+    },
+    {
+      "keyword": "khaprail tile rate karachi",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-karachi-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P3",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-10"
+    },
+    {
+      "keyword": "khaprail tiles sizes",
+      "group": "product",
+      "intent": "informational",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-sizes-and-profiles-how-to-read-a-tile-spec",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-10"
     }
   ]
 }
