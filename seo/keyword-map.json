@@ -12352,6 +12352,71 @@
       "source": "calendar",
       "volume": "no volume data",
       "added": "2026-12-10"
+    },
+    {
+      "keyword": "khaprail tiles in hyderabad",
+      "group": "city",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-hyderabad-types-climate-fit-and-how-to-order",
+      "priority": "P1",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-11"
+    },
+    {
+      "keyword": "khaprail tile in hyderabad",
+      "group": "city",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-hyderabad-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-11"
+    },
+    {
+      "keyword": "khaprail tiles price in islamabad",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-islamabad-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P1",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-11"
+    },
+    {
+      "keyword": "khaprail tile rate islamabad",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-islamabad-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P2",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-11"
+    },
+    {
+      "keyword": "khaprail tiles design for house",
+      "group": "use-case",
+      "intent": "informational",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-design-for-house-roofs-ideas-that-suit-pakistani-homes",
+      "priority": "P1",
+      "evidence": "December calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-11"
     }
   ]
 }
