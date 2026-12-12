@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "note": "One primary keyword per page. Product rows are added when a product SEO pack is written. Volumes: none measured (no tool); verify in Search Console.",
-  "count": 945,
+  "count": 960,
   "rows": [
     {
       "keyword": "best khaprail tiles in lahore",
@@ -12417,6 +12417,71 @@
       "source": "calendar",
       "volume": "no volume data",
       "added": "2026-12-11"
+    },
+    {
+      "keyword": "khaprail tiles in sargodha",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-sargodha-types-climate-fit-and-how-to-order",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-12"
+    },
+    {
+      "keyword": "khaprail tile in sargodha",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-sargodha-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "secondary keyword of calendar article",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-12"
+    },
+    {
+      "keyword": "khaprail tiles price in peshawar",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-peshawar-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-12"
+    },
+    {
+      "keyword": "khaprail tile rate peshawar",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-peshawar-what-sets-the-rate-and-how-to-get-a-quote",
+      "priority": "P2",
+      "evidence": "secondary keyword of calendar article",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-12"
+    },
+    {
+      "keyword": "khaprail roof vs rcc slab roof",
+      "group": "comparison",
+      "intent": "informational",
+      "target_type": "article",
+      "target_slug": "khaprail-roof-vs-rcc-slab-roof-which-is-right-for-your-house",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-12"
     }
   ]
 }
