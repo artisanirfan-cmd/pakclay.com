@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "note": "One primary keyword per page. Product rows are added when a product SEO pack is written. Volumes: none measured (no tool); verify in Search Console.",
-  "count": 960,
+  "count": 965,
   "rows": [
     {
       "keyword": "best khaprail tiles in lahore",
@@ -12482,6 +12482,71 @@
       "source": "calendar",
       "volume": "no volume data",
       "added": "2026-12-12"
+    },
+    {
+      "keyword": "khaprail tiles in bahawalpur",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-bahawalpur-types-climate-fit-and-how-to-order",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-13"
+    },
+    {
+      "keyword": "khaprail tile in bahawalpur",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-bahawalpur-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "secondary keyword of calendar article",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-13"
+    },
+    {
+      "keyword": "khaprail tiles price in multan",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-multan-rate-factors-and-how-to-quote",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-13"
+    },
+    {
+      "keyword": "khaprail tile rate multan",
+      "group": "price",
+      "intent": "transactional",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-multan-rate-factors-and-how-to-quote",
+      "priority": "P2",
+      "evidence": "secondary keyword of calendar article",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-13"
+    },
+    {
+      "keyword": "khaprail tiles for farmhouse",
+      "group": "use-case",
+      "intent": "informational",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-for-farmhouses-roofs-that-match-the-setting",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-13"
     }
   ]
 }
