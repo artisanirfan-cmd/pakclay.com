@@ -28,6 +28,12 @@ interface SitemapEntry {
   images?: (string | null | undefined)[]
 }
 
+// Every page's served HTML changed on this date (full text, photos on our own
+// domain: 00-PROGRESS.md batches 64-65), so no <lastmod> is older than it. Move
+// it forward only when all pages really change again: Google ignores dates that
+// turn out to be untrue.
+const ALL_PAGES_CHANGED = "2026-12-16"
+
 const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/" },
   { path: "/about" },
@@ -62,7 +68,8 @@ function imageTags(images: SitemapEntry["images"]): string {
 
 function urlTag({ path, lastmod, images }: SitemapEntry): string {
   const loc = xmlEscape(`${getSiteUrl()}${path}`)
-  const lastmodTag = lastmod ? `<lastmod>${xmlEscape(lastmod)}</lastmod>` : ""
+  const changed = lastmod && lastmod > ALL_PAGES_CHANGED ? lastmod : ALL_PAGES_CHANGED
+  const lastmodTag = `<lastmod>${xmlEscape(changed)}</lastmod>`
   return `  <url><loc>${loc}</loc>${lastmodTag}${imageTags(images)}</url>`
 }
 

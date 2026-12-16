@@ -254,3 +254,13 @@
     animation: none;
   }
 }
+
+/* Server-rendered copy of the page, covering the app until it has rendered
+   (server/lib/page-content.ts, removed in main.tsx). */
+#server-content {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  min-height: 100vh;
+  background: var(--background);
+}

@@ -7,6 +7,7 @@ import { sitemapHandler } from "./routes/sitemap.js"
 import { imagesHandler } from "./routes/images.js"
 import { robotsHandler } from "./routes/robots.js"
 import { createPageHandler } from "./lib/pages.js"
+import { legacyRedirectMiddleware } from "./lib/legacy-redirects.js"
 import { canonicalHostMiddleware } from "./lib/host.js"
 import { startSeoPublisher } from "./lib/blog-publisher.js"
 import { startEnsureCategories } from "./lib/ensure-categories.js"
@@ -50,6 +51,8 @@ app.get("/health", (_req, res) => {
 
 // Canonical host / scheme (www -> apex 301, noindex for stray hosts). After
 // /health so deploy and uptime probes never see a redirect.
+// Old-shop URLs first, so they reach their new page in a single redirect.
+app.use(legacyRedirectMiddleware)
 app.use(canonicalHostMiddleware)
 
 app.all("/sitemap.xml", sitemapHandler)

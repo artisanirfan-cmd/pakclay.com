@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { stat } from "node:fs/promises"
 import path from "node:path"
 import type { NextFunction, Request, Response } from "express"
+import { injectPageContent, renderPageContent } from "./page-content.js"
 import { getSiteUrl } from "./site.js"
 import { imageAlt, publicImageUrl, sizedImageUrl } from "../../src/lib/seo/image-names.js"
 
@@ -273,7 +274,7 @@ export function createPageHandler(distDir: string) {
   function sendShell(
     res: Response,
     status: number,
-    opts: { canonicalPath?: string; robots?: string; head?: HeadMeta; fullTitle?: boolean } = {},
+    opts: { canonicalPath?: string; robots?: string; head?: HeadMeta; fullTitle?: boolean; content?: string | null } = {},
   ): void {
     let html = readShell()
     if (opts.head) {
@@ -282,6 +283,7 @@ export function createPageHandler(distDir: string) {
       const tag = `<link rel="canonical" href="${getSiteUrl()}${opts.canonicalPath}" />`
       html = html.replace("</head>", `    ${tag}\n  </head>`)
     }
+    html = injectPageContent(html, opts.content ?? null)
     if (opts.robots) res.set("X-Robots-Tag", opts.robots)
     res.status(status).type("html").set("Cache-Control", "no-cache").send(html)
   }
@@ -343,6 +345,7 @@ export function createPageHandler(distDir: string) {
       sendShell(res, 200, {
         head: { title: staticMeta.title, description: staticMeta.description, path: pathname, noindex },
         fullTitle: staticMeta.full,
+        content: await renderPageContent(pathname),
       })
       return
     }
@@ -356,9 +359,12 @@ export function createPageHandler(distDir: string) {
         sendShell(res, 404, { robots: "noindex" })
         return
       }
-      const seo = row && kind === "products" ? await productSeoLookup(match[2]) : null
+      const [seo, content] = await Promise.all([
+        row && kind === "products" ? productSeoLookup(match[2]) : null,
+        row ? renderPageContent(pathname) : null,
+      ])
       const head = row ? headForRow(kind, pathname, seo ? { ...row, ...seo } : row) : null
-      sendShell(res, 200, head ? { head } : { canonicalPath: pathname })
+      sendShell(res, 200, head ? { head, content } : { canonicalPath: pathname, content })
       return
     }
 
