@@ -908,3 +908,4 @@ Sylvester: photos do not show in Google Images; rename them and make sure Supaba
 - Tested: typecheck, lint, build + prerender, and the production server with a mock Storage (sizes, 404, traversal, SVG, outage fallback, browser check of 4 page types). **Not tested against the real Supabase.**
 - **After deploy:** open https://pakclay.com/images/products/half-circle-khaprail-tiles-1.jpg, then resubmit the sitemap in Search Console. Google usually needs weeks to a few months for new image URLs.
 - **Client to confirm:** original file names of grey stone, yellow stone and 6x12 stone wall tiles say "concrete", while their SEO packs say "natural stone". Their alt text is neutral; the descriptions were not changed.
+- 2026-12-16: added Google Search Console verification file `khaprail-website/public/google0155b39831e73d33.html` (from Sylvester). Keep it: removing it can undo the verification.
