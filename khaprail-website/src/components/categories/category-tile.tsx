@@ -32,7 +32,7 @@ export function CategoryTile({ category, compact }: CategoryTileProps) {
           // instead of shipping the full source file into a ~200-320px slot.
           <StorageImage
             src={category.cover_image_url}
-            alt=""
+            alt={`${category.name} by Pak Clay`}
             width={compact ? 200 : 320}
             height={compact ? 200 : 200}
             className="h-full w-full object-cover"

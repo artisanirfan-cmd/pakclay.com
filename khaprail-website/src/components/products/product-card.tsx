@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { StorageImage } from "@/components/shared/storage-image"
+import { imageAlt } from "@/lib/seo/image-names"
 import { buildSampleRequestMessage, buildWhatsAppUrl } from "@/lib/whatsapp"
 import type { Product } from "@/types/product"
 
@@ -45,7 +46,7 @@ export function ProductCard({ product }: ProductCardProps) {
             // shift, but every other image on the site now sets these too).
             <StorageImage
               src={product.cover_image_url}
-              alt=""
+              alt={imageAlt(product.cover_image_url, product.name)}
               width={320}
               height={320}
               className="h-full w-full object-cover"

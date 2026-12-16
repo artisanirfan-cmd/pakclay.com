@@ -5,6 +5,7 @@ import type { LightboxExternalProps, Slide, ViewCallbackProps } from "yet-anothe
 // bundle — the actual plugin code is still loaded dynamically below.
 import type {} from "yet-another-react-lightbox/plugins/zoom"
 import { isSupabaseStorageUrl, transformStorageImage } from "@/lib/image-transform"
+import { imageAlt } from "@/lib/seo/image-names"
 
 export interface ProductLightboxProps {
   open: boolean
@@ -20,8 +21,8 @@ export interface ProductLightboxProps {
 // this is the actual content someone opened the lightbox to look at.
 function buildSlides(images: string[], productName: string): Slide[] {
   return images.map((url, i) => ({
-    src: isSupabaseStorageUrl(url) ? transformStorageImage(url, { width: 1400, quality: 85 }) : url,
-    alt: `${productName} — photo ${i + 1} of ${images.length}`,
+    src: isSupabaseStorageUrl(url) ? transformStorageImage(url, { width: 2000, quality: 85, resize: "contain", exactPixels: true }) : url,
+    alt: imageAlt(url, `${productName} — photo ${i + 1} of ${images.length}`),
   }))
 }
 

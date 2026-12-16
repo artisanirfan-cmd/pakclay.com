@@ -2,7 +2,7 @@ import type { BlogPostWithFaqs } from "@/types/blog"
 import type { ProductDetail } from "@/types/product"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 import { ORGANIZATION, ORGANIZATION_LOGO } from "@/lib/seo/organization"
-import { shareImage } from "@/lib/seo/image"
+import { canonicalImage } from "@/lib/seo/image"
 import { cleanText, truncateAtWord } from "@/lib/seo/text"
 
 // JSON-LD builders. Every value comes from real CMS/database fields — a
@@ -51,7 +51,7 @@ const AVAILABILITY: Record<string, string> = {
 export function productJsonLd(product: ProductDetail) {
   const images = [product.cover_image_url, ...product.product_images.map((i) => i.image_url)]
     .filter((u): u is string => !!u)
-    .map((u) => shareImage(u, 1200))
+    .map((u) => canonicalImage(u))
     .filter((u): u is string => !!u)
   if (images.length === 0) return null
   const description =
@@ -107,7 +107,7 @@ function wordCount(markdown: string | null): number | undefined {
 export function blogPostingJsonLd(post: BlogPostWithFaqs) {
   const url = `${SITE_URL}/blog/${post.slug}`
   const description = truncateAtWord(cleanText(post.meta_description) || cleanText(post.excerpt) || cleanText(post.answer_box), 300)
-  const image = shareImage(post.cover_image_url, 675)
+  const image = canonicalImage(post.cover_image_url)
   const publisher = {
     "@type": "Organization",
     name: ORGANIZATION.name,

@@ -3,6 +3,7 @@ import { stat } from "node:fs/promises"
 import path from "node:path"
 import type { NextFunction, Request, Response } from "express"
 import { getSiteUrl } from "./site.js"
+import { imageAlt, publicImageUrl } from "../../src/lib/seo/image-names.js"
 
 // Serves every HTML page (everything that is not a real static file such as
 // /assets/*, fonts or icons) with correct crawler-facing semantics:
@@ -34,6 +35,7 @@ interface HeadMeta {
   description: string
   path: string
   image?: string | null
+  imageAlt?: string
   type?: "website" | "article" | "product"
   noindex?: boolean
 }
@@ -124,6 +126,7 @@ function injectHead(html: string, meta: HeadMeta, fullTitle = false): string {
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:locale" content="en_PK" />`,
     meta.image ? `<meta property="og:image" content="${escAttr(meta.image)}" />` : "",
+    meta.image && meta.imageAlt ? `<meta property="og:image:alt" content="${escAttr(meta.imageAlt)}" />` : "",
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escAttr(title)}" />`,
     `<meta name="twitter:description" content="${escAttr(meta.description)}" />`,
@@ -206,8 +209,15 @@ function withQuery(pathname: string, req: Request): string {
   return i === -1 ? pathname : pathname + req.originalUrl.slice(i)
 }
 
+/** Same 1200x630 address the client's shareImage() (src/lib/seo/image.ts) uses. */
+function shareImage(url: string): string {
+  const pub = publicImageUrl(url)
+  return pub.startsWith("/images/") ? `${getSiteUrl()}${pub}?width=1200&height=630&quality=80&resize=cover` : url
+}
+
 function headForRow(kind: Kind, pathname: string, row: Row): HeadMeta | null {
-  const image = row.cover_image_url || null
+  const cover = row.cover_image_url
+  const image = cover ? shareImage(cover) : null
   if (kind === "products" && row.name) {
     return {
       title: row.seo_title || row.name,
@@ -217,6 +227,7 @@ function headForRow(kind: Kind, pathname: string, row: Row): HeadMeta | null {
       ),
       path: pathname,
       image,
+      imageAlt: imageAlt(cover, row.image_alt || row.name),
       type: "product",
     }
   }

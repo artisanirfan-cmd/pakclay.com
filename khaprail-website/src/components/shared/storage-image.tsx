@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
 import { isSupabaseStorageUrl, transformStorageImage } from "@/lib/image-transform"
+import { publicImageUrl } from "@/lib/seo/image-names"
 
 interface StorageImageProps {
   src: string
@@ -27,8 +28,9 @@ interface StorageImageProps {
 /**
  * `<picture>` wrapper around a Supabase Storage-hosted image: a WebP
  * `<source>` plus a same-size/quality original-format `<img>` fallback, both
- * via Storage's image transformation endpoint (`lib/image-transform.ts`) —
- * real format/size optimization, not just a `loading="lazy"` attribute.
+ * resized by the site's own image route (`lib/image-transform.ts`) — real
+ * format/size optimization, not just a `loading="lazy"` attribute. `src` is the
+ * photo's plain address (the one Google indexes); the sizes are in `srcset`.
  * Non-Storage URLs (local bundled assets, external links) render as a plain
  * `<img>` unchanged, since there's nothing to transform.
  */
@@ -55,7 +57,7 @@ export function StorageImage({
       )
       .join(", ")
   const webpSrc = canTransform ? transformStorageImage(src, { width, height, quality, resize, format: "webp" }) : null
-  const fallbackSrc = canTransform ? transformStorageImage(src, { width, height, quality, resize }) : src
+  const fallbackSrc = canTransform ? transformStorageImage(src, { width, height, quality, resize }) : null
 
   return (
     <picture>
@@ -67,8 +69,8 @@ export function StorageImage({
         />
       )}
       <img
-        src={fallbackSrc}
-        srcSet={responsive ? candidates() : undefined}
+        src={publicImageUrl(src)}
+        srcSet={responsive ? candidates() : (fallbackSrc ?? undefined)}
         sizes={responsive ? sizes : undefined}
         alt={alt}
         width={width}

@@ -1,6 +1,6 @@
 ﻿import { useCallback, useRef, useState } from "react"
 import { UploadCloudIcon, Trash2Icon, PlusIcon, ImageIcon, Loader2Icon } from "lucide-react"
-import { cn, getErrorMessage } from "@/lib/utils"
+import { cn, getErrorMessage, slugify } from "@/lib/utils"
 import { supabase } from "@/lib/supabase"
 
 // ---------------------------------------------------------------------------
@@ -13,9 +13,13 @@ import { supabase } from "@/lib/supabase"
 export async function uploadProductImage(file: File): Promise<string> {
   if (!supabase) throw new Error("Supabase project not configured yet")
   const ext = file.name.includes(".") ? file.name.split(".").pop() : "jpg"
-  const path = `${crypto.randomUUID()}.${ext}`
+  // Image SEO: keep the photo's own descriptive name in the address (rename the
+  // file before uploading, e.g. "red clay roof tiles.jpg"); the short random end
+  // keeps every upload unique.
+  const base = slugify(file.name.replace(/\.[^.]*$/, "")).slice(0, 60).replace(/-+$/, "") || "pak-clay-tiles"
+  const path = `${base}-${crypto.randomUUID().slice(0, 8)}.${ext?.toLowerCase()}`
   const { error } = await supabase.storage.from("product-images").upload(path, file, {
-    // The path is a fresh UUID and `upsert` is false, so an uploaded file's URL
+    // The path ends in a random part and `upsert` is false, so an uploaded file's URL
     // never changes content: cache it for a year (was 1 hour, which Lighthouse
     // flags as "efficient cache lifetimes" on every product/blog image).
     cacheControl: "31536000",

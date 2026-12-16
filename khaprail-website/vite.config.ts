@@ -1,11 +1,29 @@
 import path from "node:path"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
+import { defineConfig, loadEnv, type Plugin } from "vite"
+import { imagesHandler } from "./server/routes/images.ts"
+
+// The production server (server/index.ts) answers /images/*. `npm run dev` and
+// the prerender's `vite preview` need the same route or pages have no photos.
+function imagesRoute(): Plugin {
+  return {
+    name: "pakclay-images-route",
+    config(_config, { mode }) {
+      process.env.VITE_SUPABASE_URL ??= loadEnv(mode, import.meta.dirname, "VITE_").VITE_SUPABASE_URL
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => void imagesHandler(req, res, next))
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => void imagesHandler(req, res, next))
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), imagesRoute()],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),

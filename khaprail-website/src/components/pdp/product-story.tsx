@@ -11,6 +11,7 @@ import {
 import { MarkdownContent } from "@/components/blog/markdown-content"
 import { StorageImage } from "@/components/shared/storage-image"
 import { SpecBlock } from "@/components/pdp/spec-block"
+import { imageAlt } from "@/lib/seo/image-names"
 import { cn } from "@/lib/utils"
 import type { DescriptionSection } from "@/lib/pdp/description-sections"
 import type { ProductDetail } from "@/types/product"
@@ -63,7 +64,10 @@ export function ProductStory({ product, cards, images, activeId, stickyTop }: Pr
   const photoIndex = images.length > 0 ? activeIndex % images.length : 0
   const hasMedia = images.length > 0
   const altFor = (i: number) =>
-    i === 0 && product.seo?.image_alt ? product.seo.image_alt : `${product.name}, photo ${i + 1} of ${images.length}`
+    imageAlt(
+      images[i],
+      i === 0 && product.seo?.image_alt ? product.seo.image_alt : `${product.name}, photo ${i + 1} of ${images.length}`,
+    )
 
   return (
     <section className="bg-muted py-14 lg:py-20" aria-label={`About ${product.name}`}>

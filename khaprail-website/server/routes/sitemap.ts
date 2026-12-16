@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js"
 import type { Request as ExpressRequest, Response as ExpressResponse } from "express"
 import { sendFetchResponse } from "../lib/fetch-adapter.js"
 import { getSiteUrl } from "../lib/site.js"
+import { publicImageUrl } from "../../src/lib/seo/image-names.js"
 import { getPopulatedCategoryIds } from "../../src/lib/category-membership.js"
 
 // Express route handler for GET /sitemap.xml.
@@ -23,6 +24,8 @@ import { getPopulatedCategoryIds } from "../../src/lib/category-membership.js"
 interface SitemapEntry {
   path: string
   lastmod?: string
+  /** Stored photo URLs shown on the page, listed as <image:image> under their public address. */
+  images?: (string | null | undefined)[]
 }
 
 const STATIC_ENTRIES: SitemapEntry[] = [
@@ -49,10 +52,18 @@ function xmlEscape(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 }
 
-function urlTag({ path, lastmod }: SitemapEntry): string {
+function imageTags(images: SitemapEntry["images"]): string {
+  const urls = new Set((images ?? []).filter((u): u is string => !!u).map(publicImageUrl))
+  return [...urls]
+    .map((u) => (u.startsWith("/") ? `${getSiteUrl()}${u}` : u))
+    .map((u) => `<image:image><image:loc>${xmlEscape(u)}</image:loc></image:image>`)
+    .join("")
+}
+
+function urlTag({ path, lastmod, images }: SitemapEntry): string {
   const loc = xmlEscape(`${getSiteUrl()}${path}`)
   const lastmodTag = lastmod ? `<lastmod>${xmlEscape(lastmod)}</lastmod>` : ""
-  return `  <url><loc>${loc}</loc>${lastmodTag}</url>`
+  return `  <url><loc>${loc}</loc>${lastmodTag}${imageTags(images)}</url>`
 }
 
 async function buildSitemapXml(): Promise<string> {
@@ -61,9 +72,9 @@ async function buildSitemapXml(): Promise<string> {
   const client = buildClient()
   if (client) {
     const [{ data: categories }, { data: products }, { data: posts }, { data: videos }] = await Promise.all([
-      client.from("categories").select("id, name, slug, parent_id"),
-      client.from("products").select("slug, created_at, category_id"),
-      client.from("blog_posts").select("slug, published_at").eq("status", "published"),
+      client.from("categories").select("id, name, slug, parent_id, cover_image_url"),
+      client.from("products").select("slug, created_at, category_id, cover_image_url, product_images ( image_url, sort_order )"),
+      client.from("blog_posts").select("slug, published_at, cover_image_url").eq("status", "published"),
       client.from("videos").select("id").limit(1),
     ])
 
@@ -88,19 +99,24 @@ async function buildSitemapXml(): Promise<string> {
 
     for (const c of categories ?? []) {
       if (products && !populated.has(c.id)) continue
-      entries.push({ path: `/categories/${c.slug}` })
+      entries.push({ path: `/categories/${c.slug}`, images: [c.cover_image_url] })
     }
     for (const p of products ?? []) {
-      entries.push({ path: `/products/${p.slug}`, lastmod: p.created_at?.slice(0, 10) })
+      const gallery = [...(p.product_images ?? [])].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+      entries.push({
+        path: `/products/${p.slug}`,
+        lastmod: p.created_at?.slice(0, 10),
+        images: [p.cover_image_url, ...gallery.map((g) => g.image_url)],
+      })
     }
     for (const post of posts ?? []) {
-      entries.push({ path: `/blog/${post.slug}`, lastmod: post.published_at?.slice(0, 10) })
+      entries.push({ path: `/blog/${post.slug}`, lastmod: post.published_at?.slice(0, 10), images: [post.cover_image_url] })
     }
   }
 
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
     entries.map(urlTag).join("\n") +
     `\n</urlset>\n`
   )

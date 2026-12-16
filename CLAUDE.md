@@ -77,6 +77,8 @@ All spec docs live at the **repo root** (not in a `docs/` subfolder). Don't re-d
 
 New Arrivals / Best Sellers are computed views over real `created_at`/inquiry data, never manually curated lists — see the "honest data only" rule below.
 
+**Image URLs:** never output a raw Supabase Storage URL on a public page (Storage marks files noindex). Use `StorageImage`, or `publicImageUrl()` from `src/lib/seo/image-names.ts`, so photos are served from `/images/...` by `server/routes/images.ts`. After adding products, record their photos and re-run `node scripts/build-image-seo-map.mjs` (it never changes existing names).
+
 **Filter URL state:** `/products` filters reflect into the URL (e.g. `?color=terracotta&shape=hexagon`) so filtered views are shareable and indexable — this constrains the filter component to be URL-state-driven rather than local-state-only.
 
 ## Working rules for this project

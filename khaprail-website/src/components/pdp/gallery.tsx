@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { StorageImage } from "@/components/shared/storage-image"
+import { imageAlt } from "@/lib/seo/image-names"
 import { cn } from "@/lib/utils"
 import { dedupeImages } from "@/lib/pdp/images"
 import { ZoomableHeroImage } from "./zoomable-hero-image"
@@ -47,7 +48,7 @@ export function Gallery({ productName, coverImageUrl, productImages, heroAlt }: 
       <div className="relative">
         <ZoomableHeroImage
           src={heroImageUrl}
-          alt={heroAlt ?? productName}
+          alt={imageAlt(heroImageUrl, activeIndex === 0 ? (heroAlt ?? productName) : `${productName}, photo ${activeIndex + 1}`)}
           onOpenLightbox={openLightbox}
           className="aspect-[4/3] lg:aspect-[5/4]"
         />
@@ -89,7 +90,7 @@ export function Gallery({ productName, coverImageUrl, productImages, heroAlt }: 
                   index === activeIndex ? "ring-primary" : "ring-transparent hover:ring-border",
                 )}
               >
-                <StorageImage src={url} alt="" width={80} height={80} className="h-full w-full object-cover" />
+                <StorageImage src={url} alt={imageAlt(url, "")} width={80} height={80} className="h-full w-full object-cover" />
               </button>
             </li>
           ))}

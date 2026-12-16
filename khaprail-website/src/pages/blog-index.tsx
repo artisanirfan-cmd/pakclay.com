@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { StorageImage } from "@/components/shared/storage-image"
+import { imageAlt } from "@/lib/seo/image-names"
 import { useBlogPosts } from "@/hooks/use-blog-posts"
 import { stripMarkdown } from "@/lib/markdown"
 
@@ -45,7 +46,7 @@ export function BlogIndex() {
                     {post.cover_image_url && (
                       <StorageImage
                         src={post.cover_image_url}
-                        alt=""
+                        alt={imageAlt(post.cover_image_url, post.title)}
                         width={380}
                         height={240}
                         className="h-full w-full object-cover"

@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/seo/json-ld"
 import { useDocumentHead } from "@/hooks/use-document-head"
 import { blogPostingJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/json-ld"
 import { shareImage } from "@/lib/seo/image"
+import { imageAlt } from "@/lib/seo/image-names"
 import { cleanText, truncateAtWord } from "@/lib/seo/text"
 import { stripMarkdown } from "@/lib/markdown"
 
@@ -81,7 +82,7 @@ export function BlogPost() {
           <div className="mb-8 flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-xl bg-muted">
             <StorageImage
               src={post.cover_image_url}
-              alt={post.title}
+              alt={imageAlt(post.cover_image_url, post.title)}
               width={672}
               height={378}
               priority

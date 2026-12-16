@@ -1,6 +1,7 @@
 import ReactMarkdown, { type Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { Link } from "react-router-dom"
+import { publicImageUrl } from "@/lib/seo/image-names"
 import { cn } from "@/lib/utils"
 
 // Renders a blog post's `content` field (stored as Markdown by the admin
@@ -71,7 +72,7 @@ const components: Components = {
   },
   img: ({ node: _node, alt, src, ...props }) => (
     <img
-      src={src}
+      src={typeof src === "string" ? publicImageUrl(src) : src}
       alt={alt ?? ""}
       loading="lazy"
       decoding="async"
