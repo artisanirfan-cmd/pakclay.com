@@ -3,7 +3,7 @@ import { stat } from "node:fs/promises"
 import path from "node:path"
 import type { NextFunction, Request, Response } from "express"
 import { getSiteUrl } from "./site.js"
-import { imageAlt, publicImageUrl } from "../../src/lib/seo/image-names.js"
+import { imageAlt, publicImageUrl, sizedImageUrl } from "../../src/lib/seo/image-names.js"
 
 // Serves every HTML page (everything that is not a real static file such as
 // /assets/*, fonts or icons) with correct crawler-facing semantics:
@@ -212,7 +212,7 @@ function withQuery(pathname: string, req: Request): string {
 /** Same 1200x630 address the client's shareImage() (src/lib/seo/image.ts) uses. */
 function shareImage(url: string): string {
   const pub = publicImageUrl(url)
-  return pub.startsWith("/images/") ? `${getSiteUrl()}${pub}?width=1200&height=630&quality=80&resize=cover` : url
+  return pub.startsWith("/images/") ? `${getSiteUrl()}${sizedImageUrl(pub, { width: 1200, height: 630, quality: 80, resize: "cover" })}` : url
 }
 
 function headForRow(kind: Kind, pathname: string, row: Row): HeadMeta | null {

@@ -16,7 +16,7 @@ export function shareImage(url: string | null | undefined, height = 630): string
   return absoluteUrl(url)
 }
 
-/** The photo's own indexable address (no size parameters) for JSON-LD: the same URL as the page's <img src> and the sitemap. */
+/** The photo's own indexable address (no size in the path) for JSON-LD: the same URL as the page's <img src> and the sitemap. */
 export function canonicalImage(url: string | null | undefined): string | null {
   return url ? absoluteUrl(publicImageUrl(url)) : null
 }

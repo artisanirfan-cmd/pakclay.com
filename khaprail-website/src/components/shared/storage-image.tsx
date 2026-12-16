@@ -59,8 +59,10 @@ export function StorageImage({
   const webpSrc = canTransform ? transformStorageImage(src, { width, height, quality, resize, format: "webp" }) : null
   const fallbackSrc = canTransform ? transformStorageImage(src, { width, height, quality, resize }) : null
 
+  // `contents`: the <img> is laid out directly in the slot, so `h-full
+  // object-cover` fills it whatever the shape of the file that arrives.
   return (
-    <picture>
+    <picture className="contents">
       {webpSrc && (
         <source
           srcSet={responsive ? candidates("webp") : webpSrc}

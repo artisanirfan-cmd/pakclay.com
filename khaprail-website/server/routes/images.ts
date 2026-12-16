@@ -1,7 +1,8 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
-import { encodeStoragePath, storagePathForPublicImage } from "../../src/lib/seo/image-names.js"
+import { type ImageSize, encodeStoragePath, parseSizedImage, storagePathForPublicImage } from "../../src/lib/seo/image-names.js"
 
-// GET /images/products/<seo-name>.jpg and /images/media/<bucket>/<path>
+// GET /images/products/<seo-name>.jpg and /images/media/<bucket>/<path>,
+// each optionally with a size segment: /images/w480-h480-q75-cover-webp/products/...
 //
 // Serves the photos stored in Supabase Storage from the site's own domain.
 // Storage answers every public file with `X-Robots-Tag: none`, which keeps
@@ -49,25 +50,20 @@ function remember(key: string, image: CachedImage): void {
   }
 }
 
-function intParam(params: URLSearchParams, name: string, min: number, max: number): number | null {
-  const raw = params.get(name)
-  if (!raw || !/^\d{1,5}$/.test(raw)) return null
-  return Math.min(max, Math.max(min, Number(raw)))
-}
+const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
-/** Normalized Storage transform query: unknown or out-of-range values are dropped, so they cannot fill the cache. */
-function transformQuery(params: URLSearchParams): string {
-  const width = intParam(params, "width", 16, MAX_SIDE)
-  const height = intParam(params, "height", 16, MAX_SIDE)
+/** Storage transform query for a requested size (none = the full indexable photo, at most 1600px wide). */
+function transformQuery(size: ImageSize | null): string {
+  const width = size?.width ? clamp(size.width, 16, MAX_SIDE) : null
+  const height = size?.height ? clamp(size.height, 16, MAX_SIDE) : null
   const out = new URLSearchParams()
   if (!width && !height) out.set("width", String(DEFAULT_WIDTH))
   if (width) out.set("width", String(width))
   if (height) out.set("height", String(height))
-  out.set("quality", String(intParam(params, "quality", 20, 100) ?? DEFAULT_QUALITY))
-  const resize = params.get("resize")
+  out.set("quality", String(size ? clamp(size.quality, 20, 100) : DEFAULT_QUALITY))
   // "cover" needs both sides; with one side "contain" keeps the whole photo.
-  out.set("resize", width && height && (resize === "cover" || resize === "fill") ? resize : "contain")
-  if (params.get("format") === "webp") out.set("format", "webp")
+  out.set("resize", size && width && height ? size.resize : "contain")
+  if (size?.webp) out.set("format", "webp")
   return out.toString()
 }
 
@@ -141,12 +137,13 @@ export async function imagesHandler(req: IncomingMessage, res: ServerResponse, n
   } catch {
     return plain(res, 400, "Bad request")
   }
-  const objectPath = pathname.includes("\0") ? null : storagePathForPublicImage(pathname)
+  const { size, pathname: imagePath } = parseSizedImage(pathname)
+  const objectPath = pathname.includes("\0") ? null : storagePathForPublicImage(imagePath)
   if (!objectPath) return plain(res, 404, "Not found")
   const base = process.env.VITE_SUPABASE_URL?.replace(/\/+$/, "")
   if (!base) return plain(res, 503, "Image storage is not configured")
 
-  const result = await load(base, objectPath, transformQuery(new URLSearchParams(q === -1 ? "" : rawUrl.slice(q + 1))))
+  const result = await load(base, objectPath, transformQuery(size))
   if (result === "missing") return plain(res, 404, "Not found")
   if (result === "failed") {
     console.warn(`[images] could not load ${objectPath} - redirecting to storage`)

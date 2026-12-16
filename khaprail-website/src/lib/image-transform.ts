@@ -1,4 +1,4 @@
-import { publicImageUrl } from "@/lib/seo/image-names"
+import { publicImageUrl, sizedImageUrl } from "@/lib/seo/image-names"
 
 // Turns a stored Supabase Storage photo URL into the site's own image address
 // (/images/..., see lib/seo/image-names.ts) with a size. The Express route
@@ -7,7 +7,7 @@ import { publicImageUrl } from "@/lib/seo/image-names"
 // delivered as small WebP files, as they were when pages called that endpoint
 // directly (SEO/perf batch A, 2026-09-10).
 //
-// The address WITHOUT a query string is the one Google should index: it is the
+// The address WITHOUT a size is the one Google should index: it is the
 // `src` of every <img>, the sitemap entry and the JSON-LD image. Sized variants
 // only appear in `srcset`, so each photo has a single indexable URL.
 const STORAGE_OBJECT_PATH = "/storage/v1/object/public/"
@@ -32,14 +32,14 @@ export interface ImageTransformOptions {
 /** Caller should check `isSupabaseStorageUrl(url)` first — non-Storage URLs (local bundled assets, external links) are returned unchanged. */
 export function transformStorageImage(url: string, options: ImageTransformOptions): string {
   if (!isSupabaseStorageUrl(url)) return url
-  const params = new URLSearchParams()
   // Requests slightly above the CSS display size (2x) so the image still
   // reads sharply on high-DPI ("Retina") phone/laptop screens.
   const scale = options.exactPixels ? 1 : 2
-  params.set("width", String(Math.round(options.width * scale)))
-  if (options.height) params.set("height", String(Math.round(options.height * scale)))
-  params.set("quality", String(options.quality ?? 75))
-  params.set("resize", options.resize ?? "cover")
-  if (options.format) params.set("format", options.format)
-  return `${publicImageUrl(url)}?${params.toString()}`
+  return sizedImageUrl(publicImageUrl(url), {
+    width: Math.round(options.width * scale),
+    height: options.height ? Math.round(options.height * scale) : undefined,
+    quality: options.quality ?? 75,
+    resize: options.resize ?? "cover",
+    webp: options.format === "webp",
+  })
 }

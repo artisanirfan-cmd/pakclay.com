@@ -9,11 +9,58 @@ import { IMAGE_MAP } from "./image-map.js"
 //
 //   /images/products/<seo-name>.jpg          photos listed in image-map.ts
 //   /images/media/<bucket>/<object path>     every other Storage image
+//   /images/<size>/products/... or /media/... the same photo resized, e.g.
+//                                            /images/w480-h480-q75-cover-webp/products/<seo-name>.jpg
+//
+// The size is part of the PATH, not a query string: on the live host the query
+// string of image requests did not take effect (every size came back as the
+// full photo, 2026-12-16).
 //
 // Pure functions, shared by the client and the Express server.
 
 export const PRODUCT_IMAGE_PREFIX = "/images/products/"
 export const MEDIA_IMAGE_PREFIX = "/images/media/"
+
+export interface ImageSize {
+  width?: number
+  height?: number
+  quality: number
+  resize: "cover" | "contain" | "fill"
+  webp?: boolean
+}
+
+/** A public image address (as returned by publicImageUrl) at a given size. */
+export function sizedImageUrl(publicUrl: string, size: ImageSize): string {
+  if (!publicUrl.startsWith("/images/")) return publicUrl
+  const spec = [
+    size.width ? `w${size.width}` : "",
+    size.height ? `h${size.height}` : "",
+    `q${size.quality}`,
+    size.resize,
+    size.webp ? "webp" : "",
+  ]
+    .filter(Boolean)
+    .join("-")
+  return `/images/${spec}/${publicUrl.slice("/images/".length)}`
+}
+
+const SIZE_SEGMENT = /^\/images\/(?:w(\d{1,4})-)?(?:h(\d{1,4})-)?q(\d{1,3})-(cover|contain|fill)(-webp)?\/(.+)$/
+
+/** Splits a requested pathname into its size (null when it has none) and the plain public image pathname. */
+export function parseSizedImage(pathname: string): { size: ImageSize | null; pathname: string } {
+  const m = SIZE_SEGMENT.exec(pathname)
+  if (!m) return { size: null, pathname }
+  return {
+    size: {
+      width: m[1] ? Number(m[1]) : undefined,
+      height: m[2] ? Number(m[2]) : undefined,
+      quality: Number(m[3]),
+      resize: m[4] as ImageSize["resize"],
+      webp: !!m[5],
+    },
+    pathname: `/images/${m[6]}`,
+  }
+}
 const STORAGE_OBJECT_PATH = "/storage/v1/object/public/"
 
 const PATH_BY_NAME = new Map(Object.entries(IMAGE_MAP).map(([path, [name]]) => [name, path]))
