@@ -920,3 +920,4 @@ Search Console export for pakclay.com (data to 11 Dec): ~32,000 known URLs, 27 i
 - Sitemap `<lastmod>` is at least 2026-12-16 (every page's HTML changed that day).
 - Tested with all 116 product packs and 78 queued posts in a mock Supabase: text, one h1, structured data, hand-over to the app without console errors, mobile width, every old URL pattern.
 - Waiting on Sylvester: resubmit `sitemap.xml` in Search Console; optional URL exports for more redirects.
+- 2026-12-17 (run for day 39, calendar date 2026-12-18): queued "Khaprail Tiles in Sukkur" (12:00), "Khaprail Tiles Price in Gujranwala" (15:00) and "Khaprail Roof Insulation and Underlay" (18:00), all publish_at 2026-12-18 PKT. No prices (price sheet empty). No product descriptions (none unassigned).
