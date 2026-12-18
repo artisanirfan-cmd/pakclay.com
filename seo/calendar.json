@@ -1419,7 +1419,7 @@
       "khaprail tiles in pakistan"
     ],
     "intent": "commercial",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 40,
@@ -1434,7 +1434,7 @@
       "khaprail tile price in pakistan"
     ],
     "intent": "transactional",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 40,
@@ -1448,7 +1448,7 @@
       "khaprail tiles in pakistan"
     ],
     "intent": "informational",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 41,
