@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "note": "One primary keyword per page. Product rows are added when a product SEO pack is written. Volumes: none measured (no tool); verify in Search Console.",
-  "count": 1002,
+  "count": 1010,
   "rows": [
     {
       "keyword": "best khaprail tiles in lahore",
@@ -13028,6 +13028,110 @@
       "source": "calendar",
       "volume": "no volume data",
       "added": "2026-12-20"
+    },
+    {
+      "keyword": "khaprail tiles in dera ghazi khan",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-dera-ghazi-khan-types-climate-fit-and-how-to-order",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
+    },
+    {
+      "keyword": "khaprail tile in dera ghazi khan",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-dera-ghazi-khan-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
+    },
+    {
+      "keyword": "khaprail tiles in pakistan",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-dera-ghazi-khan-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
+    },
+    {
+      "keyword": "khaprail tiles supplier in islamabad",
+      "group": "supplier",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-supplier-in-islamabad-showroom-samples-and-orders",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
+    },
+    {
+      "keyword": "khaprail tile in pakistan",
+      "group": "supplier",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-supplier-in-islamabad-showroom-samples-and-orders",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
+    },
+    {
+      "keyword": "khaprail tiles manufacturer",
+      "group": "supplier",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-supplier-in-islamabad-showroom-samples-and-orders",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
+    },
+    {
+      "keyword": "khaprail tile quote checklist",
+      "group": "conversion",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tile-quote-checklist-for-homeowners",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
+    },
+    {
+      "keyword": "khaprail tiles in pakistan",
+      "group": "conversion",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tile-quote-checklist-for-homeowners",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-24"
     }
   ]
 }
