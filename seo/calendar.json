@@ -1727,7 +1727,7 @@
       "khaprail tiles in pakistan"
     ],
     "intent": "commercial",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 47,
@@ -1742,7 +1742,7 @@
       "khaprail tiles manufacturer"
     ],
     "intent": "commercial",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 47,
@@ -1756,7 +1756,7 @@
       "khaprail tiles in pakistan"
     ],
     "intent": "informational",
-    "status": "planned"
+    "status": "queued"
   },
   {
     "day": 48,
