@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-27",
   "note": "One primary keyword per page. Product rows are added when a product SEO pack is written. Volumes: none measured (no tool); verify in Search Console.",
-  "count": 1037,
+  "count": 1041,
   "rows": [
     {
       "keyword": "best khaprail tiles in lahore",
@@ -13477,6 +13477,58 @@
       "intent": "commercial",
       "target_type": "article",
       "target_slug": "khaprail-tile-ki-qeemat-aur-khareedari-ki-guide-urdu",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-27"
+    },
+    {
+      "keyword": "khaprail tiles in larkana",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-larkana-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-27"
+    },
+    {
+      "keyword": "khaprail tile in larkana",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-larkana-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-27"
+    },
+    {
+      "keyword": "clay roof tile factory lahore",
+      "group": "supplier",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "clay-roof-tile-factory-in-lahore-how-a-manufacturer-differs-from-a-trader",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-27"
+    },
+    {
+      "keyword": "khaprail tiles wholesale punjab",
+      "group": "supplier",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-wholesale-in-punjab-bulk-orders-for-contractors-and-builders",
       "priority": "P2",
       "evidence": "article calendar (seo/calendar.json)",
       "status": "mapped",
