@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "One primary keyword per page. Product rows are added when a product SEO pack is written. Volumes: none measured (no tool); verify in Search Console.",
-  "count": 1041,
+  "count": 1044,
   "rows": [
     {
       "keyword": "best khaprail tiles in lahore",
@@ -13535,6 +13535,45 @@
       "source": "calendar",
       "volume": "no volume data",
       "added": "2026-12-27"
+    },
+    {
+      "keyword": "khaprail tiles in swat",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-swat-types-climate-fit-and-how-to-order",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-28"
+    },
+    {
+      "keyword": "khaprail tile in swat",
+      "group": "city-product",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-in-swat-types-climate-fit-and-how-to-order",
+      "priority": "P2",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-28"
+    },
+    {
+      "keyword": "khaprail tiles supplier in sindh",
+      "group": "supplier",
+      "intent": "commercial",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-supplier-for-sindh-karachi-hyderabad-and-sukkur-orders",
+      "priority": "P1",
+      "evidence": "article calendar (seo/calendar.json)",
+      "status": "mapped",
+      "source": "calendar",
+      "volume": "no volume data",
+      "added": "2026-12-28"
     }
   ]
 }
