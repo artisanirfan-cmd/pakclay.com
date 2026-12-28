@@ -1,8 +1,11 @@
 import { RelatedPosts } from "@/components/blog/related-posts"
 import { keywordsOf } from "@/lib/related-content"
 import { useDocumentHead } from "@/hooks/use-document-head"
+import { FaqAccordion } from "@/components/blog/faq-accordion"
+import { MarkdownContent } from "@/components/blog/markdown-content"
 import { JsonLd } from "@/components/seo/json-ld"
-import { breadcrumbJsonLd } from "@/lib/seo/json-ld"
+import { getCategorySeo } from "@/lib/seo/category-seo"
+import { breadcrumbJsonLd, productFaqJsonLd } from "@/lib/seo/json-ld"
 import { shareImage } from "@/lib/seo/image"
 import { joinList, truncateAtWord } from "@/lib/seo/text"
 import { useEffect, useMemo, useState } from "react"
@@ -91,12 +94,14 @@ export function CategoryDetail() {
   // the canonical stays the bare path and the description omits the count.
   const hasActiveFilters = Object.values(activeFilters).some((values) => values.length > 0)
   const parentName = ancestors[ancestors.length - 1]?.name
+  const seo = getCategorySeo(category?.slug)
+  const seoFaqs = (seo?.faqs ?? []).map((f, i) => ({ id: `faq-${i}`, question: f.q, answer: f.a, sort_order: i + 1 }))
   const isEmptyCategory = !productsLoading && !hasActiveFilters && products.length === 0
   useDocumentHead(
     category && !productsLoading
       ? {
-          title: /tiles?\b/i.test(category.name) ? category.name : `${category.name} Tiles`,
-          description: truncateAtWord(
+          title: seo?.seo_title ?? (/tiles?\b/i.test(category.name) ? category.name : `${category.name} Tiles`),
+          description: seo?.meta_description ?? truncateAtWord(
             isEmptyCategory
               ? `Browse ${category.name} at PAKCLAY.COM. Products for this category are being added — contact us on WhatsApp for availability.`
               : hasActiveFilters || products.length === 0
@@ -157,11 +162,11 @@ export function CategoryDetail() {
   return (
     <main className="flex-1">
       <JsonLd
-        data={breadcrumbJsonLd([
+        data={[productFaqJsonLd(seoFaqs), breadcrumbJsonLd([
           { name: "Home", path: "/" },
           ...ancestors.map((a) => ({ name: a.name, path: `/categories/${a.slug}` })),
           { name: category.name, path: `/categories/${category.slug}` },
-        ])}
+        ])]}
       />
       {/* Header band: breadcrumb, title, sub-category chips */}
       <section className="bg-panel-navy">
@@ -185,6 +190,7 @@ export function CategoryDetail() {
           </nav>
 
           <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">{category.name}</h1>
+          {seo && <p className="max-w-3xl text-lg leading-relaxed text-foreground/85">{seo.intro}</p>}
 
           {children.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-2">
@@ -291,6 +297,13 @@ export function CategoryDetail() {
           />
         </div>
       </div>
+      {seo && (
+        <section aria-label={`${category.name} buying guide`} className="mx-auto w-full max-w-4xl px-4 pb-16 sm:px-6">
+          <MarkdownContent>{seo.description}</MarkdownContent>
+          <h2 className="mt-12 mb-4 font-heading text-3xl font-semibold sm:text-4xl">Questions buyers ask</h2>
+          <FaqAccordion faqs={seoFaqs} withHeading={false} openFirst />
+        </section>
+      )}
       <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6">
         <RelatedPosts keywords={keywordsOf(category.name, ...ancestors.map((a) => a.name))} />
       </div>

@@ -1,3 +1,4 @@
+import { getCategorySeo } from "../lib/category-seo.js"
 import { createClient } from "@supabase/supabase-js"
 import type { Request as ExpressRequest, Response as ExpressResponse } from "express"
 import { sendFetchResponse } from "../lib/fetch-adapter.js"
@@ -106,7 +107,7 @@ async function buildSitemapXml(): Promise<string> {
 
     for (const c of categories ?? []) {
       if (products && !populated.has(c.id)) continue
-      entries.push({ path: `/categories/${c.slug}`, images: [c.cover_image_url] })
+      entries.push({ path: `/categories/${c.slug}`, lastmod: getCategorySeo(c.slug)?.version, images: [c.cover_image_url] })
     }
     for (const p of products ?? []) {
       const gallery = [...(p.product_images ?? [])].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))

@@ -3,6 +3,7 @@ import { stat } from "node:fs/promises"
 import path from "node:path"
 import type { NextFunction, Request, Response } from "express"
 import { injectPageContent, renderPageContent } from "./page-content.js"
+import { getCategorySeo } from "./category-seo.js"
 import { getSiteUrl } from "./site.js"
 import { imageAlt, publicImageUrl, sizedImageUrl } from "../../src/lib/seo/image-names.js"
 
@@ -233,9 +234,10 @@ function headForRow(kind: Kind, pathname: string, row: Row): HeadMeta | null {
     }
   }
   if (kind === "categories" && row.name) {
+    const seo = getCategorySeo(pathname.split("/").pop() ?? "")
     return {
-      title: /tiles?\b/i.test(row.name) ? row.name : `${row.name} Tiles`,
-      description: truncate(
+      title: seo?.seo_title ?? (/tiles?\b/i.test(row.name) ? row.name : `${row.name} Tiles`),
+      description: seo?.meta_description ?? truncate(
         `Browse ${row.name} from ${SITE_NAME}. Filter by type, pattern, material, finish and color, then request a free sample.`,
         155,
       ),

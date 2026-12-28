@@ -6,6 +6,7 @@ import { getMergedCategoryIds } from "../../src/lib/category-membership.js"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "../../src/lib/contact-info.js"
 import { NAV_LINKS } from "../../src/lib/nav-links.js"
 import { imageAlt, publicImageUrl, sizedImageUrl } from "../../src/lib/seo/image-names.js"
+import { getCategorySeo } from "./category-seo.js"
 import { getSiteUrl } from "./site.js"
 
 // The readable content of a page, rendered on the server (00-PROGRESS.md batch 65).
@@ -432,6 +433,7 @@ async function categoryPage(slug: string): Promise<El | null> {
   const list = products.filter((p) => p.category_id && ids.has(p.category_id))
   const children = categories.filter((c) => c.parent_id === category.id && populated(c.id))
   const trail = ancestorsOf(categories, category.id)
+  const seo = getCategorySeo(category.slug)
   return h(
     "main",
     null,
@@ -443,6 +445,7 @@ async function categoryPage(slug: string): Promise<El | null> {
         { className: "mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-10 sm:px-6 lg:py-14" },
         breadcrumbs([{ name: "Home", path: "/" }, ...trail.map((c) => ({ name: c.name, path: `/categories/${c.slug}` }))]),
         h("h1", { className: "font-heading text-4xl font-bold tracking-tight sm:text-5xl" }, category.name),
+        seo ? h("p", { className: "max-w-3xl text-lg leading-relaxed text-foreground/85" }, seo.intro) : null,
         children.length > 0
           ? h(
               "div",
@@ -460,6 +463,14 @@ async function categoryPage(slug: string): Promise<El | null> {
       ),
     ),
     h("div", { className: "mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:py-14" }, productGrid(list, "Tile products in this category")),
+    seo
+      ? h(
+          "div",
+          { className: "mx-auto w-full max-w-4xl px-4 pb-16 sm:px-6" },
+          markdown(seo.description),
+          faqBlock(seo.faqs, "Questions buyers ask"),
+        )
+      : null,
   )
 }
 

@@ -1,0 +1,121 @@
+{
+  "received": "2026-12-28",
+  "note": "23 client keywords, all mapped in keyword-map.json",
+  "keywords": [
+    {
+      "keyword": "brick tiles",
+      "target_type": "category",
+      "target_slug": "brick-tiles"
+    },
+    {
+      "keyword": "brick tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "brick-tiles"
+    },
+    {
+      "keyword": "roof tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "roof-tiles"
+    },
+    {
+      "keyword": "roof tiles design in pakistan",
+      "target_type": "category",
+      "target_slug": "roof-tiles"
+    },
+    {
+      "keyword": "clay roof tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "clay-roof-tiles"
+    },
+    {
+      "keyword": "clay roof tiles design in pakistan",
+      "target_type": "category",
+      "target_slug": "clay-roof-tiles"
+    },
+    {
+      "keyword": "floor tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "floor-tiles"
+    },
+    {
+      "keyword": "floor tiles design in pakistan",
+      "target_type": "category",
+      "target_slug": "floor-tiles"
+    },
+    {
+      "keyword": "wall tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "wall-tiles"
+    },
+    {
+      "keyword": "wall tiles design in pakistan",
+      "target_type": "category",
+      "target_slug": "wall-tiles"
+    },
+    {
+      "keyword": "ceramic tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "mosaic-tiles"
+    },
+    {
+      "keyword": "kitchen tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "kitchen-tiles"
+    },
+    {
+      "keyword": "outdoor tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "outdoor-tiles"
+    },
+    {
+      "keyword": "swimming pool tiles price in pakistan",
+      "target_type": "category",
+      "target_slug": "swimming-pool-tiles"
+    },
+    {
+      "keyword": "clay tile price in balochistan",
+      "target_type": "article",
+      "target_slug": "clay-tile-price-in-balochistan-landed-cost-guide"
+    },
+    {
+      "keyword": "clay tile price in khyber pakhtunkhwa",
+      "target_type": "article",
+      "target_slug": "clay-tile-price-in-khyber-pakhtunkhwa-delivery-and-quote-guide"
+    },
+    {
+      "keyword": "clay tile price in lahore",
+      "target_type": "article",
+      "target_slug": "clay-tile-price-in-lahore-floor-wall-roof-and-jali"
+    },
+    {
+      "keyword": "clay tiles karachi",
+      "target_type": "article",
+      "target_slug": "clay-tiles-in-karachi-roof-floor-wall-and-jali-options"
+    },
+    {
+      "keyword": "roof tiles price in lahore",
+      "target_type": "article",
+      "target_slug": "roof-tiles-in-lahore-price-and-design-guide"
+    },
+    {
+      "keyword": "roof tiles design in lahore",
+      "target_type": "article",
+      "target_slug": "roof-tiles-in-lahore-price-and-design-guide"
+    },
+    {
+      "keyword": "clay roof tiles price in lahore",
+      "target_type": "article",
+      "target_slug": "roof-tiles-in-lahore-price-and-design-guide"
+    },
+    {
+      "keyword": "porcelain tiles price in pakistan",
+      "target_type": "article",
+      "target_slug": "porcelain-tiles-price-in-pakistan-and-the-clay-alternative"
+    },
+    {
+      "keyword": "khaprail tiles price in pakistan",
+      "target_type": "article",
+      "target_slug": "khaprail-tiles-price-in-pakistan-what-decides-the-rate"
+    }
+  ]
+}

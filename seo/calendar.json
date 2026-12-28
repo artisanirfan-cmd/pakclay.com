@@ -1891,5 +1891,80 @@
     ],
     "intent": "commercial",
     "status": "queued"
+  },
+  {
+    "day": 52,
+    "date": "2026-12-29",
+    "slot": 1,
+    "city": "Balochistan",
+    "cluster": "client-2026-12-28",
+    "title": "Clay Tile Price in Balochistan: Landed Cost Guide",
+    "primary_keyword": "clay tile price in balochistan",
+    "secondary_keywords": [],
+    "intent": "commercial",
+    "status": "queued"
+  },
+  {
+    "day": 52,
+    "date": "2026-12-29",
+    "slot": 2,
+    "city": "Khyber Pakhtunkhwa",
+    "cluster": "client-2026-12-28",
+    "title": "Clay Tile Price in Khyber Pakhtunkhwa: Delivery and Quote Guide",
+    "primary_keyword": "clay tile price in khyber pakhtunkhwa",
+    "secondary_keywords": [],
+    "intent": "commercial",
+    "status": "queued"
+  },
+  {
+    "day": 51,
+    "date": "2026-12-28",
+    "slot": 1,
+    "city": "Lahore",
+    "cluster": "client-2026-12-28",
+    "title": "Clay Tile Price in Lahore: Floor, Wall, Roof and Jali",
+    "primary_keyword": "clay tile price in lahore",
+    "secondary_keywords": [],
+    "intent": "commercial",
+    "status": "queued"
+  },
+  {
+    "day": 51,
+    "date": "2026-12-28",
+    "slot": 2,
+    "city": "Karachi",
+    "cluster": "client-2026-12-28",
+    "title": "Clay Tiles in Karachi: Roof, Floor, Wall and Jali Options",
+    "primary_keyword": "clay tiles karachi",
+    "secondary_keywords": [],
+    "intent": "commercial",
+    "status": "queued"
+  },
+  {
+    "day": 52,
+    "date": "2026-12-29",
+    "slot": 3,
+    "city": "Pakistan",
+    "cluster": "client-2026-12-28",
+    "title": "Porcelain Tiles Price in Pakistan and the Clay Alternative",
+    "primary_keyword": "porcelain tiles price in pakistan",
+    "secondary_keywords": [],
+    "intent": "commercial",
+    "status": "queued"
+  },
+  {
+    "day": 51,
+    "date": "2026-12-28",
+    "slot": 3,
+    "city": "Lahore",
+    "cluster": "client-2026-12-28",
+    "title": "Roof Tiles in Lahore: Price and Design Guide",
+    "primary_keyword": "roof tiles price in lahore",
+    "secondary_keywords": [
+      "roof tiles design in lahore",
+      "clay roof tiles price in lahore"
+    ],
+    "intent": "commercial",
+    "status": "queued"
   }
 ]
