@@ -43,8 +43,8 @@ export function Hero() {
           Clay Roof &amp; Terracotta Tiles, Shaped in Lahore Since 1982
         </h1>
         <p className="max-w-xl text-lg text-hero-foreground/85">
-          Khaprail Tiles fires khaprail roof tiles, Multani tiles, and terracotta flooring from local clay —
-          made for real Pakistani homes, not just a showroom.
+          Pak Clay is a direct clay tile manufacturer — you buy from the factory, not a middleman. Any colour, any
+          design, made to order from local clay.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button

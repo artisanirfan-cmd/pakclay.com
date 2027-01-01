@@ -47,7 +47,7 @@ export function Home() {
     title: "Pak Clay Industry Terracotta Khaprail Tiles Manufacturer in Pakistan",
     fullTitle: true,
     description:
-      "Khaprail Tiles has made clay roof tiles, Multani tiles and terracotta flooring in Lahore since 1982. Browse the range and request a free sample.",
+      "Pak Clay is a direct clay and terracotta tile manufacturer in Lahore, making tiles since 1982. Buy from the factory, customise any colour or design, and request a free sample.",
     path: "/",
   })
   return (

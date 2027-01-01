@@ -15,7 +15,26 @@ export interface CategoryLike {
   id: string
   name: string
   parent_id: string | null
+  slug?: string
 }
+
+// Pages that list ONLY their own subtree: no cross-listing, no fallback to
+// "similar" products, so they are hidden while empty instead of showing
+// unrelated tiles (client request, Jan 2027).
+const STRICT_SLUGS = new Set([
+  "brick-tiles",
+  "red-gutka-bricks",
+  "yellow-gutka-bricks",
+  "tassu-design",
+  "industrial-tiles",
+  "acid-resistant-tiles",
+  "acid-proof-tiles",
+  "natural-stone-floor-tiles",
+  "kitchen-wall-tiles-concrete",
+])
+
+// Ceramic Mosaic Tiles lists every mosaic product, whichever room it is filed under.
+const MATERIAL_ONLY: Record<string, string[]> = { "ceramic-mosaic-tiles": ["mosaic"] }
 
 // word in a category name -> canonical token(s) it stands for
 const WORDS: Record<string, string[]> = {
@@ -125,8 +144,11 @@ export function getMergedCategoryIds(
   }
   walk(categoryId)
 
+  const slug = byId.get(categoryId)?.slug
+  if (slug && STRICT_SLUGS.has(slug)) return [...subtree]
+
   const tokens = new Map(categories.map((c) => [c.id, pathTokens(byId, c.id)]))
-  const need = [...(tokens.get(categoryId) ?? [])]
+  const need = slug && MATERIAL_ONLY[slug] ? [...MATERIAL_ONLY[slug]] : [...(tokens.get(categoryId) ?? [])]
   const total = (ids: string[]) => ids.reduce((s, id) => s + (directCounts?.get(id) ?? 0), 0)
 
   let required = need
