@@ -318,3 +318,27 @@
   [data-in="true"] .g-pop, [data-in="true"] .g-grow,
   .g-swap, .g-drift, .g-progress { animation: none !important; }
 }
+
+/* ── Home hero slider (components/home/hero.tsx) ───────────────────────────
+   Transform/opacity only. Slides crossfade through the `data-active` state;
+   the progress bar's animation end is what advances to the next slide. */
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hero-card { from { opacity: 0; transform: translateX(28px) scale(0.97); } to { opacity: 1; transform: none; } }
+.hero-slide { opacity: 0; transition: opacity 0.7s ease; }
+.hero-slide[data-active="true"] { opacity: 1; }
+.hero-bg { transform: scale(1); }
+.hero-slider[data-anim="true"] .hero-slide[data-active="true"] .hero-bg { animation: hero-zoom 6s ease-out both; }
+.hero-slider[data-anim="true"] .hero-slide[data-active="true"] .hero-rise { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 120ms); }
+.hero-slider[data-anim="true"] .hero-slide[data-active="true"] .hero-card { animation: hero-card 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 200ms; }
+.hero-slider[data-paused="true"] .hero-bar-fill { animation-play-state: paused; }
+.hero-bar-fill { transform-origin: left; transform: scaleX(0); animation: hero-progress var(--hero-ms, 3000ms) linear both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .hero-slide[data-active="true"] .hero-bg,
+  .hero-slide[data-active="true"] .hero-rise,
+  .hero-slide[data-active="true"] .hero-card,
+  .hero-bar-fill { animation: none !important; }
+  .hero-bar-fill { transform: scaleX(1); }
+}

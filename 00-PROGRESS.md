@@ -1006,3 +1006,11 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - `src/pages/home.tsx` + `DeferredSection`: every below-the-fold home section is now a lazy chunk with its own Suspense. Entry script 244 KB -> 143 KB (62 -> 46 KB gzip).
 - Local Lighthouse (mobile, 3 runs): 83-85 (was 82), LCP 4.2 s (was 4.7 s); desktop 99. Remaining LCP cost: the hero `<img>` only exists after React mounts. Next options: server-render the hero markup; lazy-load the header mega-menu / Base UI positioner (~67 KB raw) and the chat widget.
 - Re-run PageSpeed on the live site after redeploy to confirm.
+
+## Batch 71 — Home hero slider (2027-01-01)
+- `src/components/home/hero.tsx` is now a crossfading slider, 3 s per slide (`SLIDE_MS`). Slide 1 is the bundled factory photo and the only `<h1>` (paints and preloads exactly as before). Slides 2+ are built from real category cover photos: roof (`clay-roof-tiles` / `khaprail-tiles` / `roof-tiles`), `outdoor-tiles`, pool (`swimming-pool-tiles` / `pool-tiles`). A slide appears only if its category exists, has a cover and has products (`useLinkableCategories`), so it never links to a "coming soon" page; with none found the hero is the old single slide with no controls.
+- Motion: CSS only (Ken Burns zoom, text rise, photo card slide-in, story-style progress bars). Entrance animations start only after the first slide change, so the first paint/LCP is never delayed. Pauses on hover/focus, when off-screen, when the tab is hidden, and via a visible pause button; arrows, dots, and left/right keys work. Reduced motion: no autoplay, no animation.
+- Covers are only ~800 px wide, so extra slides use a blurred, darkened background plus a sharp framed photo card on desktop.
+- No AI images used. The repo-root `img/*.png.png` files are the AI ones flagged in batch 54 — do not use.
+- Local Lighthouse (mobile): 80 with the slider vs 81 without (LCP 4.9 s both). Not verifiable locally: the real photos (sandbox cannot reach Supabase) — tested with stand-in images.
+- Needs a redeploy. Slide copy is in `EXTRA_SLIDES` in hero.tsx; better (larger) real roof/outdoor/pool photos as category covers will look sharper.
