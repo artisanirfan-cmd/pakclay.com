@@ -5,10 +5,11 @@ import { FaqAccordion } from "@/components/blog/faq-accordion"
 import { StorageImage } from "@/components/shared/storage-image"
 import { Button } from "@/components/ui/button"
 import { useCategories } from "@/hooks/use-categories"
+import { useCategoryProductCounts } from "@/hooks/use-category-product-counts"
 import { useInView } from "@/hooks/use-in-view"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { CONTACT_LOCATIONS, CONTACT_PHONES } from "@/lib/contact-info"
-import { getDescendantCategoryIds } from "@/lib/category-tree"
+import { getMergedCategoryIds } from "@/lib/category-membership"
 import { buildWhatsAppUrl } from "@/lib/whatsapp"
 import { supabase } from "@/lib/supabase"
 import { imageAlt } from "@/lib/seo/image-names"
@@ -138,6 +139,7 @@ interface Thumb {
 
 function useSpaceThumbs(slug: string): Thumb[] | null {
   const { categories } = useCategories()
+  const { counts, isLoading: countsLoading } = useCategoryProductCounts()
   const cache = useRef(new Map<string, Thumb[]>())
   const [thumbs, setThumbs] = useState<Thumb[] | null>(null)
 
@@ -148,15 +150,17 @@ function useSpaceThumbs(slug: string): Thumb[] | null {
       return
     }
     const category = categories.find((c) => c.slug === slug)
-    if (!supabase || !category) return
+    if (!supabase || !category || countsLoading) return
     let cancelled = false
     setThumbs(null)
-    const ids = getDescendantCategoryIds(categories, category.id)
+    // Same merge rule as the category pages, so this shows what that page shows.
+    const ids = getMergedCategoryIds(categories, category.id, counts.size > 0 ? counts : undefined)
     void supabase
       .from("products")
       .select("name, slug, cover_image_url")
       .in("category_id", ids)
       .not("cover_image_url", "is", null)
+      .order("is_featured", { ascending: false })
       .order("created_at", { ascending: false })
       .limit(3)
       .then(({ data }) => {
@@ -168,7 +172,7 @@ function useSpaceThumbs(slug: string): Thumb[] | null {
     return () => {
       cancelled = true
     }
-  }, [slug, categories])
+  }, [slug, categories, counts, countsLoading])
 
   return thumbs
 }

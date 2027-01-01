@@ -995,3 +995,7 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - Sizes: tiles grow in, hover links a tile to its description. Dark band: checks pop in, slow tile texture, button lift. FAQ: larger text, blue bar on the open item.
 - Home: New Arrivals and From the Workshop sections now render nothing while empty (they return once real data exists).
 - Verified locally: auto-cycle advances, stops after click, no console errors, no horizontal overflow at 1280/390, reduced-motion shows content with no progress bars. Photos not verifiable here (no Supabase access).
+
+## Batch 69b — Picker photo fix (2027-01-01)
+- Bug: the home "Which tile works where" picker showed no photos for Outdoor (and others). It looked only at a category's own subtree, but products are filed under one leaf and cross-listed by `getMergedCategoryIds`. It now uses the same merge rule (with `useCategoryProductCounts`) as the category pages, featured first, then newest.
+- Live category pages confirm products exist for all six spaces: roof 5, living/floor 21, kitchen wall 8, outdoor 35, jali 17, pool 9.
