@@ -264,3 +264,57 @@
   min-height: 100vh;
   background: var(--background);
 }
+
+/* Home buying guide motion (components/home/home-guide.tsx). All of it is
+   transform/opacity only. A wrapper gets data-in="true" once it scrolls into
+   view (hooks/use-in-view.ts); elements start in their "before" state here
+   and play their keyframes then. Reduced-motion visitors get the final state
+   with no movement. */
+@keyframes guide-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes guide-word {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes guide-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes guide-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes guide-grow {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes guide-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-64px, -64px, 0); }
+}
+@keyframes guide-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.g-rise, .g-pop, .g-grow { opacity: 0; }
+.g-word { display: inline-block; transform: translateY(105%); }
+.g-bar { transform: scaleY(0); transform-origin: top; }
+.g-grow { transform-origin: bottom left; }
+[data-in="true"] .g-rise { animation: guide-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+[data-in="true"] .g-word { animation: guide-word 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+[data-in="true"] .g-bar { animation: guide-bar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 120ms + 200ms); }
+[data-in="true"] .g-pop { animation: guide-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i, 0) * 140ms + 150ms); }
+[data-in="true"] .g-grow { animation: guide-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.g-swap { animation: guide-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.g-drift { animation: guide-drift 60s linear infinite; will-change: transform; }
+.g-progress { transform-origin: left; animation: guide-progress 6s linear both; }
+@media (prefers-reduced-motion: reduce) {
+  .g-rise, .g-pop, .g-grow { opacity: 1; }
+  .g-word, .g-bar { transform: none; }
+  [data-in="true"] .g-rise, [data-in="true"] .g-word, [data-in="true"] .g-bar,
+  [data-in="true"] .g-pop, [data-in="true"] .g-grow,
+  .g-swap, .g-drift, .g-progress { animation: none !important; }
+}

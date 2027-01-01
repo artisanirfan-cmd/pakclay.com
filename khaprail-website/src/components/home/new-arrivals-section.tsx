@@ -7,6 +7,9 @@ const RAIL_LIMIT = 8
 export function NewArrivalsSection() {
   const { products, isLoading, error } = useNewArrivals(RAIL_LIMIT)
 
+  // Nothing new yet: show nothing rather than an empty-state message.
+  if (!isLoading && (error || products.length === 0)) return null
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
       <ProductRail

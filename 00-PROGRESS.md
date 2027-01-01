@@ -986,3 +986,12 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - Tokens only, no entrance animations, reduced-motion safe. Checked at 1280 and 390 px, no horizontal overflow.
 - Not verified here: photo tiles (sandbox cannot reach Supabase). Spaces with no product photos hide the tile row.
 - Still to do: empty New Arrivals / From the Workshop sections on home; redeploy needed.
+
+## Batch 69 — Home guide motion (2027-01-01)
+- Approved plan: purposeful animation on the home guide, CSS only (no new library), transform/opacity only, reduced-motion safe.
+- `src/hooks/use-in-view.ts` (IntersectionObserver), `.g-*` keyframes at the end of `src/index.css`.
+- Intro: heading rises word by word, fact bars draw down, "Since 1982" counts up (real fact), drifting tile-motif background.
+- Space picker: sliding highlight under the active tab, cross-fade + staggered photos on change, photo mosaic with hover zoom, auto-cycles every 6 s with a progress line; stops on any click/key, pauses on hover/offscreen, off for reduced motion.
+- Sizes: tiles grow in, hover links a tile to its description. Dark band: checks pop in, slow tile texture, button lift. FAQ: larger text, blue bar on the open item.
+- Home: New Arrivals and From the Workshop sections now render nothing while empty (they return once real data exists).
+- Verified locally: auto-cycle advances, stops after click, no console errors, no horizontal overflow at 1280/390, reduced-motion shows content with no progress bars. Photos not verifiable here (no Supabase access).

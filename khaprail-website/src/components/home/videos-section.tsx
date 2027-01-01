@@ -8,6 +8,9 @@ const HOMEPAGE_VIDEO_LIMIT = 8
 export function VideosSection() {
   const { videos, isLoading, error } = useVideos(HOMEPAGE_VIDEO_LIMIT)
 
+  // No videos yet: show nothing rather than a "check back soon" note.
+  if (!isLoading && (error || videos.length === 0)) return null
+
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
       <div className="mb-8 text-center">
