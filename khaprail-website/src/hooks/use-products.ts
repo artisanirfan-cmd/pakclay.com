@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { supabase } from "@/lib/supabase"
 import { findProductIdsMatchingQuery } from "@/lib/product-search"
+import { useCategories } from "@/hooks/use-categories"
+import { classify, type FacetKey } from "@/lib/facets"
 import type { Product } from "@/types/product"
 import type { ActiveFilters, SortOption } from "@/lib/product-filters"
 
@@ -41,6 +43,11 @@ export function useProducts(
     supabase ? null : "Supabase project not configured yet"
   )
 
+  const { categories } = useCategories()
+  const categoriesRef = useRef(categories)
+  categoriesRef.current = categories
+  const categoriesReady = categories.length > 0
+
   const filtersKey = JSON.stringify(
     Object.entries(filters)
       .map(([type, values]) => [type, [...values].sort()] as const)
@@ -68,28 +75,6 @@ export function useProducts(
         {}
       )
       const activeEntries = Object.entries(activeFilters)
-
-      let matchingIds: Set<string> | null = null
-      for (const [attributeType, values] of activeEntries) {
-        const { data, error: attrError } = await client
-          .from("product_attributes")
-          .select("product_id")
-          .eq("attribute_type", attributeType)
-          .in("value", values)
-        if (attrError) throw attrError
-        const idsForType = new Set((data ?? []).map((row) => row.product_id as string))
-        if (matchingIds === null) {
-          matchingIds = idsForType
-        } else {
-          const intersected = new Set<string>()
-          for (const id of matchingIds) {
-            if (idsForType.has(id)) intersected.add(id)
-          }
-          matchingIds = intersected
-        }
-        if (matchingIds.size === 0) break
-      }
-
       let searchIds: Set<string> | null = null
       if (searchQuery?.trim()) {
         searchIds = await findProductIdsMatchingQuery(client, searchQuery)
@@ -104,9 +89,6 @@ export function useProducts(
       if (categoryIds.length > 0) {
         query = query.in("category_id", categoryIds)
       }
-      if (matchingIds !== null) {
-        query = query.in("id", [...matchingIds])
-      }
       if (searchIds !== null) {
         query = query.in("id", [...searchIds])
       }
@@ -117,23 +99,41 @@ export function useProducts(
 
       const { data: productRows, error: productError } = await query
       if (productError) throw productError
-      const finalProducts = (productRows ?? []) as Product[]
+      const baseProducts = (productRows ?? []) as Product[]
 
+      // Filters are worked out in the browser from each tile's category, name
+      // and size (src/lib/facets.ts), the same way as the newest Pak Clay
+      // sites. Counts come from the unfiltered list so they stay put while
+      // boxes are ticked; OR within a group, AND across groups.
+      const byId = new Map(categoriesRef.current.map((c) => [c.id, c]))
+      const chain = (id: string | null) => {
+        const out: string[] = []
+        let cur = id ? byId.get(id) : undefined
+        let guard = 0
+        while (cur && guard++ < 10) {
+          out.push(cur.name)
+          cur = cur.parent_id ? byId.get(cur.parent_id) : undefined
+        }
+        return out
+      }
+      const classified = baseProducts.map((p) => ({
+        p,
+        facets: classify({ name: p.name, size: p.size, categoryNames: chain(p.category_id) }),
+      }))
       const counts: Record<string, Record<string, number>> = {}
-      if (finalProducts.length > 0) {
-        const { data: attrRows, error: countError } = await client
-          .from("product_attributes")
-          .select("product_id, attribute_type, value")
-          .in(
-            "product_id",
-            finalProducts.map((p) => p.id)
-          )
-        if (countError) throw countError
-        for (const row of attrRows ?? []) {
-          const byValue = (counts[row.attribute_type] ??= {})
-          byValue[row.value] = (byValue[row.value] ?? 0) + 1
+      for (const { facets } of classified) {
+        for (const key of Object.keys(facets) as FacetKey[]) {
+          for (const v of facets[key]) {
+            const byValue = (counts[key] ??= {})
+            byValue[v] = (byValue[v] ?? 0) + 1
+          }
         }
       }
+      const finalProducts = classified
+        .filter(({ facets }) =>
+          activeEntries.every(([key, values]) => values.some((v) => facets[key as FacetKey]?.includes(v))),
+        )
+        .map(({ p }) => p)
 
       return { finalProducts, counts }
     }
@@ -154,7 +154,7 @@ export function useProducts(
     return () => {
       cancelled = true
     }
-  }, [filtersKey, sort, categoryKey, searchQuery])
+  }, [filtersKey, sort, categoryKey, searchQuery, categoriesReady])
 
   return { products, facetCounts, isLoading, error }
 }

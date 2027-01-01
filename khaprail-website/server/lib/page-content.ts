@@ -2,6 +2,7 @@ import { Fragment, createElement as h, type ReactNode } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { BRAND_INTRO, HERITAGE, OUR_VALUES, RANGES, WHY_PAK_CLAY } from "../../src/lib/about-content.js"
 import { getMergedCategoryIds } from "../../src/lib/category-membership.js"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "../../src/lib/contact-info.js"
 import { NAV_LINKS } from "../../src/lib/nav-links.js"
@@ -583,8 +584,6 @@ async function populatedRoots(): Promise<Category[] | null> {
   )
 }
 
-const HERITAGE =
-  "Khaprail Tiles has shaped clay roof tiles, Multani tiles, and terracotta flooring in Lahore since 1982. Every khaprail, disc, and Multani tile we fire uses the same craft the workshop was built on — made for real roofs and floors, not just a showroom shelf."
 
 async function staticPage(pathname: string): Promise<El | null> {
   switch (pathname) {
@@ -603,12 +602,12 @@ async function staticPage(pathname: string): Promise<El | null> {
             h(
               "h1",
               { className: "max-w-4xl font-heading text-5xl font-semibold leading-[1.1] text-hero-foreground sm:text-6xl lg:text-7xl" },
-              "Clay Roof & Terracotta Tiles, Shaped in Lahore Since 1982",
+              "Clay & Terracotta Tiles, Made in Lahore Since 1982",
             ),
             h(
               "p",
               { className: "max-w-xl text-lg text-hero-foreground/85" },
-              "Khaprail Tiles fires khaprail roof tiles, Multani tiles, and terracotta flooring from local clay — made for real Pakistani homes, not just a showroom.",
+              BRAND_INTRO,
             ),
           ),
         ),
@@ -619,7 +618,7 @@ async function staticPage(pathname: string): Promise<El | null> {
           h(
             "section",
             { className: "mt-12 max-w-3xl" },
-            h("h2", { className: `${HEAD} mb-4 text-2xl` }, "Est. 1982 — A Lahore Craft, Still Going"),
+            h("h2", { className: `${HEAD} mb-4 text-2xl` }, "Est. 1982 — Made in Lahore, Sold Direct"),
             h("p", { className: "text-lg" }, HERITAGE),
             a("/about", "Learn Our Story"),
           ),
@@ -628,18 +627,19 @@ async function staticPage(pathname: string): Promise<El | null> {
     }
     case "/about":
       return page(
-        h("h1", { className: "text-center font-heading text-6xl font-semibold sm:text-7xl" }, "About Khaprail Tiles"),
+        h("h1", { className: "text-center font-heading text-6xl font-semibold sm:text-7xl" }, "About Pak Clay"),
         h(
           "div",
           { className: "mx-auto flex max-w-3xl flex-col gap-6 py-16 text-lg text-muted-foreground" },
-          h("p", null, HERITAGE),
-          h(
-            "p",
-            null,
-            "Our range covers Khaprail Roof Tiles, Multani Tiles, Terracotta Floor Tiles, Wall Tiles, and Outdoor Tiles, all fired from local clay in Pakistan. ",
-            a("/categories", "Browse our categories"),
-            " or get in touch on WhatsApp for a sample.",
-          ),
+          h("h2", { className: `${HEAD} text-3xl` }, "Our Story"),
+          h("p", null, BRAND_INTRO),
+          h("h2", { className: `${HEAD} text-3xl` }, "Why Choose Pak Clay"),
+          ...WHY_PAK_CLAY.map((r) => h("p", { key: r.title }, h("strong", null, r.title + ". "), r.body)),
+          h("h2", { className: `${HEAD} text-3xl` }, "What We Stand For"),
+          ...OUR_VALUES.map((r) => h("p", { key: r.title }, h("strong", null, r.title + ". "), r.body)),
+          h("h2", { className: `${HEAD} text-3xl` }, "What We Make"),
+          ...RANGES.map((r) => h("p", { key: r.slug }, a(`/categories/${r.slug}`, r.name), " — " + r.blurb)),
+          h("p", null, a("/categories", "Browse our categories"), " or get in touch on WhatsApp for a sample."),
         ),
       )
     case "/contact":

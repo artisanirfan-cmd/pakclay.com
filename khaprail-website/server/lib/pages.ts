@@ -46,15 +46,15 @@ const SITE_NAME = "PAKCLAY.COM"
 
 const STATIC_META: Record<string, { title: string; description: string; full?: boolean }> = {
   "/": {
-    title: "Pak Clay Industry Terracotta Khaprail Tiles Manufacturer in Pakistan",
+    title: "Pak Clay — Clay & Terracotta Tile Manufacturer in Lahore",
     full: true,
     description:
-      "Khaprail Tiles has made clay roof tiles, Multani tiles and terracotta flooring in Lahore since 1982. Browse the range and request a free sample.",
+      "Pak Clay is a direct clay and terracotta tile manufacturer in Lahore, making tiles since 1982. Buy from the factory, customise any colour or design, and request a free sample.",
   },
   "/about": {
-    title: "About Us — Clay Tile Makers Since 1982",
+    title: "About Pak Clay — Clay & Terracotta Tile Manufacturer in Lahore",
     description:
-      "Since 1982, our Lahore workshop has shaped clay roof tiles, Multani tiles and terracotta flooring. Learn about our craft and our tile range.",
+      "Pak Clay is a direct clay and terracotta tile manufacturer in Lahore, making tiles since 1982. Buy from the factory and customise any colour or design.",
   },
   "/categories": {
     title: "Tile Categories — Roof, Floor, Wall & Outdoor",

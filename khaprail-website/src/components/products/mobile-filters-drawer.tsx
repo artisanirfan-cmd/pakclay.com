@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { XIcon, CheckIcon } from "lucide-react"
-import { orderFilterTypes, filterTypeLabel, type ActiveFilters } from "@/lib/product-filters"
+import { orderFilterTypes, filterTypeLabel, filterValueLabel, type ActiveFilters } from "@/lib/product-filters"
 import { cn } from "@/lib/utils"
 import type { FilterType } from "@/types/product"
 
@@ -81,7 +81,9 @@ export function MobileFiltersDrawer({
 
             <div className="flex w-[65%] flex-col overflow-y-auto p-3">
               {selectedType &&
-                filterGroups[selectedType]?.map((option) => {
+                filterGroups[selectedType]
+                  ?.filter((o) => (facetCounts[selectedType]?.[o.value] ?? 0) > 0 || (activeFilters[selectedType]?.includes(o.value) ?? false))
+                  .map((option) => {
                   const isActive = activeFilters[selectedType]?.includes(option.value) ?? false
                   const count = facetCounts[selectedType]?.[option.value] ?? 0
                   return (
@@ -92,7 +94,7 @@ export function MobileFiltersDrawer({
                       className="flex min-h-12 items-center justify-between gap-2 border-b border-border py-2 text-left text-sm last:border-b-0"
                     >
                       <span className={cn(count === 0 && !isActive && "text-muted-foreground/60")}>
-                        {option.value}
+                        {filterValueLabel(selectedType, option.value)}
                         {count > 0 && <span className="ml-1 text-xs text-muted-foreground">({count})</span>}
                       </span>
                       <span

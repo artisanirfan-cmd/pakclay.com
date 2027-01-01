@@ -1,3 +1,4 @@
+import { HERITAGE } from "@/lib/about-content"
 import { Link } from "react-router-dom"
 import {
   HERITAGE_IMAGE_JPG,
@@ -36,12 +37,10 @@ export function Heritage() {
           Our Heritage · Est. 1982
         </span>
         <h2 className="max-w-2xl font-heading text-5xl font-semibold leading-[1.1] text-hero-foreground sm:text-6xl">
-          Est. 1982 — A Lahore Craft, Still Going
+          Est. 1982 — Made in Lahore, Sold Direct
         </h2>
         <p className="max-w-xl text-xl text-hero-foreground/85">
-          Khaprail Tiles has shaped clay roof tiles, Multani tiles, and terracotta flooring in Lahore since 1982.
-          Every khaprail, disc, and Multani tile we fire uses the same craft the workshop was built on —
-          made for real roofs and floors, not just a showroom shelf.
+          {HERITAGE}
         </p>
         <Link
           to="/about"

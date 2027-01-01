@@ -1,5 +1,6 @@
 import { useDocumentHead } from "@/hooks/use-document-head"
 import { Hero } from "@/components/home/hero"
+import { WhyPakClay } from "@/components/home/why-pak-clay"
 import { FeaturedCategoriesRow } from "@/components/home/featured-categories-row"
 import { FeatureRow } from "@/components/home/feature-row"
 import { OffersSection } from "@/components/home/offers-section"
@@ -44,7 +45,7 @@ import { DeferredSection } from "@/components/shared/deferred-section"
 // order, kept alongside everything else rather than replacing it.
 export function Home() {
   useDocumentHead({
-    title: "Pak Clay Industry Terracotta Khaprail Tiles Manufacturer in Pakistan",
+    title: "Pak Clay — Clay & Terracotta Tile Manufacturer in Lahore",
     fullTitle: true,
     description:
       "Pak Clay is a direct clay and terracotta tile manufacturer in Lahore, making tiles since 1982. Buy from the factory, customise any colour or design, and request a free sample.",
@@ -54,6 +55,7 @@ export function Home() {
     <main className="flex-1">
       <Hero />
       <FeaturedCategoriesRow />
+      <WhyPakClay />
       {/* Everything below is deferred (see DeferredSection): it mounts when it
           nears the viewport, or one section at a time in idle time, instead of
           all inside the first render that blocks the hero. Each is revealed

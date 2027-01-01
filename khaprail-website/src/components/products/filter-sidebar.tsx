@@ -1,7 +1,7 @@
 import { Checkbox } from "@/components/ui/checkbox"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
-import { orderFilterTypes, filterTypeLabel, type ActiveFilters } from "@/lib/product-filters"
+import { orderFilterTypes, filterTypeLabel, filterValueLabel, type ActiveFilters } from "@/lib/product-filters"
 import type { FilterType } from "@/types/product"
 
 interface FilterSidebarProps {
@@ -44,7 +44,9 @@ export function FilterSidebar({
     <div className="flex flex-col gap-7">
       {orderedTypes.map((filterType) => {
         const counts = facetCounts[filterType] ?? {}
-        const options = [...filterGroups[filterType]].sort((a, b) => a.value.localeCompare(b.value))
+        const options = filterGroups[filterType]
+          .filter((o) => (counts[o.value] ?? 0) > 0 || (activeFilters[filterType]?.includes(o.value) ?? false))
+          .sort((a, b) => a.display_order - b.display_order)
         return (
           <fieldset key={filterType} className="flex flex-col gap-2.5">
             <legend className="mb-1 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
@@ -58,7 +60,7 @@ export function FilterSidebar({
                 <label key={option.id} htmlFor={id} className="flex cursor-pointer items-center gap-3 py-0.5 text-[15px]">
                   <Checkbox id={id} checked={checked} onCheckedChange={() => onToggle(filterType, option.value)} />
                   <span className={cn("flex-1", checked ? "font-medium text-foreground" : "text-foreground/80")}>
-                    {formatValue(option.value)}
+                    {filterValueLabel(filterType, option.value)}
                   </span>
                   {count > 0 && <span className="text-xs text-muted-foreground tabular-nums">{count}</span>}
                 </label>
@@ -93,11 +95,4 @@ export function FilterSidebar({
       </div>
     </>
   )
-}
-
-function formatValue(slug: string): string {
-  return slug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ")
 }

@@ -40,7 +40,7 @@ export function Hero() {
           Est. 1982 · Lahore, Pakistan
         </span>
         <h1 className="max-w-4xl font-heading text-5xl font-semibold leading-[1.1] text-hero-foreground sm:text-6xl lg:text-7xl">
-          Clay Roof &amp; Terracotta Tiles, Shaped in Lahore Since 1982
+          Clay &amp; Terracotta Tiles, Made in Lahore Since 1982
         </h1>
         <p className="max-w-xl text-lg text-hero-foreground/85">
           Pak Clay is a direct clay tile manufacturer — you buy from the factory, not a middleman. Any colour, any

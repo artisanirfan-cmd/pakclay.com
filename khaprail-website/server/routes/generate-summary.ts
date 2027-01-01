@@ -39,7 +39,7 @@ const TONE_INSTRUCTIONS: Record<SummaryTone, string> = {
     "Write in a clean, understated tone. Short sentences. Focus on essential facts only — material, size, finish. No flourishes or marketing language.",
 }
 
-const BRAND_GROUNDING = `You write product descriptions for Khaprail Tiles, a clay roof tile and terracotta tile manufacturer based in Lahore, Pakistan, established in 1982. Their products serve the Pakistani architectural market — residential, commercial, and heritage restoration.
+const BRAND_GROUNDING = `You write product descriptions for Pak Clay, a clay roof tile and terracotta tile manufacturer based in Lahore, Pakistan, established in 1982. Their products serve the Pakistani architectural market — residential, commercial, and heritage restoration.
 
 Rules:
 - Use ONLY the facts provided. Never invent specifications, prices, stock, or delivery timelines.

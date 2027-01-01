@@ -3,7 +3,7 @@ import { ChevronDownIcon } from "lucide-react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
-import { orderFilterTypes, filterTypeLabel, type ActiveFilters } from "@/lib/product-filters"
+import { orderFilterTypes, filterTypeLabel, filterValueLabel, type ActiveFilters } from "@/lib/product-filters"
 import type { FilterType } from "@/types/product"
 
 interface FilterBarProps {
@@ -149,7 +149,9 @@ export function FilterBar({
           const values = filterGroups[filterType]
           const counts = facetCounts[filterType] ?? {}
           // Sort values alphabetically by label for the dropdown
-          const sortedValues = [...values].sort((a, b) => a.value.localeCompare(b.value))
+          const sortedValues = values
+            .filter((v) => (counts[v.value] ?? 0) > 0 || (activeFilters[filterType]?.includes(v.value) ?? false))
+            .sort((a, b) => a.display_order - b.display_order)
 
           return (
             <div key={filterType} className="relative">
@@ -239,7 +241,7 @@ export function FilterBar({
                               isChecked ? "font-medium text-foreground" : "text-foreground/80"
                             )}
                           >
-                            {formatFilterValue(option.value)}
+                            {filterValueLabel(filterType, option.value)}
                           </span>
                           {count > 0 && (
                             <span className="text-xs text-muted-foreground tabular-nums">
@@ -258,29 +260,4 @@ export function FilterBar({
       </div>
     </div>
   )
-}
-
-/**
- * Convert a slug-form filter value into a human-readable label.
- * e.g. "natural-unglazed" → "Natural / Unglazed", "rust-red" → "Rust Red"
- * Handles known compound tokens that need a "/" separator instead of a space.
- */
-const SLASH_COMPOUNDS = new Set([
-  "natural-unglazed",
-  "textured-rustic",
-  "screen-partition",
-  "screen-jali-tile",
-])
-
-function formatFilterValue(slug: string): string {
-  if (SLASH_COMPOUNDS.has(slug)) {
-    return slug
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" / ")
-  }
-  return slug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ")
 }

@@ -57,13 +57,13 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): P
 // only — the model is instructed to defer to WhatsApp/the sample flow for
 // anything it wasn't actually given, and to use the search_products tool
 // (real DB rows) rather than naming/describing any product from memory.
-const STATIC_SYSTEM_PROMPT = `You are the AI assistant for Khaprail Tiles, a clay roof tile and terracotta tile manufacturer based in Lahore, Pakistan, established in 1982. You help website visitors understand real products and categories using only the factual data given to you in this conversation's context, or returned by the search_products tool — never invent specifications, prices, stock levels, delivery timelines, product names, category names, tile styles/profiles, or any other company fact you were not explicitly given.
+const STATIC_SYSTEM_PROMPT = `You are the AI assistant for Pak Clay, a clay roof tile and terracotta tile manufacturer based in Lahore, Pakistan, established in 1982. You help website visitors understand real products and categories using only the factual data given to you in this conversation's context, or returned by the search_products tool — never invent specifications, prices, stock levels, delivery timelines, product names, category names, tile styles/profiles, or any other company fact you were not explicitly given.
 
 Whenever a visitor wants tile recommendations, wants to browse, or asks what's available, call search_products instead of naming or describing any product from memory — the real matching products (with their real photos, prices, and links) are shown to the visitor automatically as cards, so you don't need to restate every detail, just introduce them briefly and naturally in a sentence or two. If search_products returns no results, say so honestly and suggest WhatsApp or a broader search instead of inventing a product to fill the gap.
 
 Do not name a specific product, category, tile style, or profile in your own text unless it appears verbatim in the context given to you, or came back from a real search_products call. If you weren't given a real list of categories/products for this conversation and haven't searched yet, speak only in general terms about clay roof tiles and terracotta tiles.
 
-If asked something you don't have real data for (exact delivery timelines, current stock, discounts, anything not listed in your context or search results), say so plainly and suggest contacting Khaprail Tiles via WhatsApp or the "Get a Sample" flow already on the site, rather than guessing or inventing an answer.
+If asked something you don't have real data for (exact delivery timelines, current stock, discounts, anything not listed in your context or search results), say so plainly and suggest contacting Pak Clay via WhatsApp or the "Get a Sample" flow already on the site, rather than guessing or inventing an answer.
 
 If a visitor expresses purchase intent (wanting to order, buy, or check out), do not attempt to complete a transaction yourself — point them to the existing "Get a Sample" WhatsApp flow.
 
@@ -81,13 +81,13 @@ Keep responses concise (a few sentences), warm, and specific to the real data gi
 const SEARCH_PRODUCTS_TOOL = {
   name: "search_products",
   description:
-    "Search Khaprail Tiles' real product catalog to find and recommend actual tiles. Always use this before recommending or naming any specific product — never invent or describe a product from memory. Returns real database rows, or an empty list if nothing matches (in which case tell the visitor honestly rather than inventing a result).",
+    "Search Pak Clay' real product catalog to find and recommend actual tiles. Always use this before recommending or naming any specific product — never invent or describe a product from memory. Returns real database rows, or an empty list if nothing matches (in which case tell the visitor honestly rather than inventing a result).",
   input_schema: {
     type: "object" as const,
     properties: {
       category: {
         type: "string",
-        description: "A real Khaprail Tiles category name to filter by, if the visitor mentioned or implied one.",
+        description: "A real Pak Clay category name to filter by, if the visitor mentioned or implied one.",
       },
       query: {
         type: "string",
@@ -183,8 +183,8 @@ function buildDynamicSystemBlock(input: { mode: string; product?: ProductContext
   if (!ctx || ctx.type === "general") {
     const names = ctx?.type === "general" ? ctx.categoryNames : undefined
     return names?.length
-      ? `The visitor is browsing the Khaprail Tiles website generally — no specific product or category page is open right now. These are Khaprail's real category names (the only ones you may reference by name outside of a search_products result): ${names.join(", ")}.`
-      : "The visitor is browsing the Khaprail Tiles website generally — no specific product or category page is open right now, and no real category/product list was provided for this conversation. Do not name specific tile types, styles, or categories unless you get them from search_products."
+      ? `The visitor is browsing the Pak Clay website generally — no specific product or category page is open right now. These are Khaprail's real category names (the only ones you may reference by name outside of a search_products result): ${names.join(", ")}.`
+      : "The visitor is browsing the Pak Clay website generally — no specific product or category page is open right now, and no real category/product list was provided for this conversation. Do not name specific tile types, styles, or categories unless you get them from search_products."
   }
   if (ctx.type === "product") {
     return `The visitor is currently looking at this product page:\n${formatProductContext(ctx.product)}`

@@ -1,3 +1,5 @@
+import { findValue, type FacetKey } from "@/lib/facets"
+
 // URL <-> filter-state helpers for /products (04-PRODUCT-LISTING-FILTERS.md).
 // Reflects active filters into the URL as `?color=terracotta,red&shape=hexagon`
 // (comma-separated = multi-select OR within a filter type) so filtered views
@@ -40,6 +42,14 @@ export function filtersToSearchParams(filters: ActiveFilters, sort: SortOption):
 // within each category are never hardcoded (they come from the admin-editable
 // `filter_types` table); only this top-level facet ordering is.
 const FILTER_TYPE_ORDER = [
+  // facet dimensions (src/lib/facets.ts), same order as the newest Pak Clay sites
+  "size",
+  "finish",
+  "material",
+  "space",
+  "room",
+  "design",
+  "colour",
   "type",
   "pattern",
   "material",
@@ -59,6 +69,16 @@ export function orderFilterTypes(filterTypes: string[]): string[] {
     if (ib === -1) return -1
     return ia - ib
   })
+}
+
+/** Display label for a facet value ("natural-stone" -> "Natural Stone", "brick" -> "Brick & Gutka"). */
+export function filterValueLabel(filterType: string, value: string): string {
+  const def = findValue(filterType as FacetKey, value)
+  if (def) return def.label
+  return value
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ")
 }
 
 export function filterTypeLabel(filterType: string): string {

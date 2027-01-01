@@ -23,7 +23,7 @@ export function BlogIndex() {
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <div className="mb-10 text-center">
           <h1 className="font-heading text-6xl font-semibold sm:text-7xl">Blog</h1>
-          <p className="mt-2 text-muted-foreground">Stories, guides, and updates from Khaprail Tiles.</p>
+          <p className="mt-2 text-muted-foreground">Stories, guides, and updates from Pak Clay.</p>
         </div>
 
         {isLoading ? (

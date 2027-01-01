@@ -43,7 +43,7 @@ function makeGreeting(): ChatMessage {
   return {
     id: "greeting",
     role: "assistant",
-    content: "Hi! I'm the Khaprail Tiles assistant. Ask me about our tiles, or tell me what you're looking for.",
+    content: "Hi! I'm the Pak Clay assistant. Ask me about our tiles, or tell me what you're looking for.",
   }
 }
 
@@ -240,7 +240,7 @@ export function AiChatWidget() {
           <button
             type="button"
             onClick={handleOpen}
-            aria-label="Chat with Khaprail Tiles AI assistant"
+            aria-label="Chat with Pak Clay AI assistant"
             aria-expanded={isOpen}
             className="relative flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform outline-none hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95"
           >
@@ -255,7 +255,7 @@ export function AiChatWidget() {
       {isOpen && (
         <div
           role="dialog"
-          aria-label="Khaprail Tiles AI assistant"
+          aria-label="Pak Clay AI assistant"
           // Mobile: a true full-screen takeover (`inset-0` + `h-dvh`, not
           // `bottom-0 h-[88vh]`) — `vh` units on mobile browsers are sized
           // against the *largest* possible viewport (chrome collapsed), not
