@@ -1,5 +1,6 @@
 import { useDocumentHead } from "@/hooks/use-document-head"
 import { Hero } from "@/components/home/hero"
+import { HomeGuide } from "@/components/home/home-guide"
 import { WhyPakClay } from "@/components/home/why-pak-clay"
 import { FeaturedCategoriesRow } from "@/components/home/featured-categories-row"
 import { FeatureRow } from "@/components/home/feature-row"
@@ -93,6 +94,9 @@ export function Home() {
       </DeferredSection>
       <DeferredSection>
         <DownloadCta />
+      </DeferredSection>
+      <DeferredSection>
+        <HomeGuide />
       </DeferredSection>
       <DeferredSection>
         <Heritage />

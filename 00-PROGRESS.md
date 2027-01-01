@@ -960,3 +960,10 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - PENDING CLIENT CONFIRMATION: "minimal maintenance" and "timeless colour" wording. No warranty/guarantee written anywhere (none given).
 - Leftovers fixed: search placeholder, default WhatsApp message, catalog PDF filename.
 - Still open: structured-data `alternateName` "Khaprail Tiles" and footer "Part of PAKTILES.COM / Khaprail Tiles" links (business decision); owner photo; spinning tile; Jali logo image.
+
+## Batch 65 (2027-01-01) - home guide + category text (client review voice note)
+- Client OK'd About Us and the new categories. Asked: more written content on the home page like clayfloortiles.com; category text like the other categories (Terracotta Wall Tiles: natural, handmade, four elements, custom size/design, supplied across Pakistan + exported).
+- New `src/lib/home-guide-content.ts` + `components/home/home-guide.tsx` (intro, which-tile-works-where, sizes, checklist, showrooms, FAQ); server-rendered in `/` (incl. FAQPage JSON-LD). Placed before the Heritage band.
+- 22 new `content/categories/seo/<slug>.json` (terracotta wall/floor/jali, jali wall, clay, brick sub-ranges, industrial, kitchen, bathroom, stone, mosaic). "Natural and handmade / four elements" only on terracotta and clay files. Export + custom size/design are client-stated.
+- Best Sellers is computed from real sample requests (not edited).
+- Pending: client to send pictures of the mixed Wall category; "keeps top floors cooler" and maintenance/colour lines await client confirmation.

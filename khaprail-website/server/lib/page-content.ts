@@ -2,6 +2,7 @@ import { Fragment, createElement as h, type ReactNode } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { CHECKLIST, GUIDE_INTRO, GUIDE_TITLE, HOME_FAQS, SIZES, WHERE_WORKS } from "../../src/lib/home-guide-content.js"
 import { BRAND_INTRO, DIFFERENCE, HERITAGE, HOW_IT_WORKS, OUR_VALUES, RANGES } from "../../src/lib/about-content.js"
 import { getMergedCategoryIds } from "../../src/lib/category-membership.js"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "../../src/lib/contact-info.js"
@@ -615,6 +616,23 @@ async function staticPage(pathname: string): Promise<El | null> {
           "div",
           { className: "mx-auto w-full max-w-7xl px-4 py-10 sm:px-6" },
           roots ? categoryLinks(roots, "Featured Categories") : null,
+          h(
+            "section",
+            { className: "mt-12 max-w-4xl" },
+            h("h2", { className: `${HEAD} mb-4 text-3xl` }, GUIDE_TITLE),
+            h("p", { className: "text-lg" }, GUIDE_INTRO),
+            ...[WHERE_WORKS, SIZES].flatMap((t) => [
+              h("h3", { key: t.heading, className: "mt-8 text-2xl font-semibold" }, t.heading),
+              h(
+                "ul",
+                { key: t.heading + "-rows", className: "mt-3 list-disc pl-6" },
+                ...t.rows.map((r) => h("li", { key: r[0] }, h("strong", null, r[0] + ": "), r[1])),
+              ),
+            ]),
+            h("h3", { className: "mt-8 text-2xl font-semibold" }, CHECKLIST.heading),
+            h("ol", { className: "mt-3 list-decimal pl-6" }, ...CHECKLIST.items.map((i) => h("li", { key: i }, i))),
+            faqBlock(HOME_FAQS, "Tiles in Pakistan: your questions answered"),
+          ),
           h(
             "section",
             { className: "mt-12 max-w-3xl" },
