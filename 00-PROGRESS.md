@@ -1014,3 +1014,10 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - No AI images used. The repo-root `img/*.png.png` files are the AI ones flagged in batch 54 — do not use.
 - Local Lighthouse (mobile): 80 with the slider vs 81 without (LCP 4.9 s both). Not verifiable locally: the real photos (sandbox cannot reach Supabase) — tested with stand-in images.
 - Needs a redeploy. Slide copy is in `EXTRA_SLIDES` in hero.tsx; better (larger) real roof/outdoor/pool photos as category covers will look sharper.
+
+## Batch 72 — Spec sheet PDF rebuilt as a template (2027-01-01)
+- `src/lib/pdf/spec-sheet-document.tsx` rewritten: navy header band with PAKCLAY.COM, category + title + lead sentence, main photo + up to 3 thumbnails beside a striped Specifications table (size, thickness, finish, filter attributes such as colour/shape/material, category, brand, manufacturer, origin, SKU, availability, seller; empty fields are skipped), the description rendered as real headings / bullets / bold / clickable links (the old sheet printed `##`, `**` and `[text](url)` literally), a closing "See it before you order" panel with a WhatsApp sample button, and a footer with site, WhatsApp number and page x of y. Footer uses `top:` positioning — `bottom:` did not render in react-pdf here.
+- New `src/lib/pdf/pdf-images.ts`: react-pdf only draws JPEG/PNG, so photos are fetched from the same-origin `/images` route, redrawn on a canvas and passed as JPEG data URIs; a photo that fails is skipped.
+- `DownloadSpecSheetButton` and `use-downloadable-products.ts` now also pass cover/gallery photos and `product_attributes`, so the PDP button and every row on /downloads use the one template (all products).
+- Footer URL changed from khaprail.com.pk to pakclay.com.
+- Verified by rendering the real 12x12 terracotta copy in Node (tsx) and a no-photo/no-description product. NOT verified in a browser against live photos (sandbox cannot reach Supabase). The full-catalog PDF (`catalog-document.tsx`) is unchanged.

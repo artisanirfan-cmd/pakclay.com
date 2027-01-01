@@ -4,8 +4,15 @@ import { buttonVariants } from "@/components/ui/button"
 import { downloadBlob } from "@/lib/pdf/download"
 import type { SpecSheetProduct } from "@/lib/pdf/spec-sheet-document"
 
+// The PDP hands over its full product; the Downloads page a lighter row. Both
+// may carry photos and filter attributes under the table's own names.
+export type SpecSheetSource = SpecSheetProduct & {
+  product_images?: { image_url: string; sort_order: number }[] | null
+  product_attributes?: { attribute_type: string; value: string }[] | null
+}
+
 interface DownloadSpecSheetButtonProps {
-  product: SpecSheetProduct
+  product: SpecSheetSource
   size?: VariantProps<typeof buttonVariants>["size"]
   className?: string
 }
@@ -27,11 +34,15 @@ export function DownloadSpecSheetButton({
     if (status === "preparing") return
     setStatus("preparing")
     try {
-      const [{ pdf }, { SpecSheetDocument }] = await Promise.all([
+      const [{ pdf }, { SpecSheetDocument }, { loadPdfImages }] = await Promise.all([
         import("@react-pdf/renderer"),
         import("@/lib/pdf/spec-sheet-document"),
+        import("@/lib/pdf/pdf-images"),
       ])
-      const blob = await pdf(<SpecSheetDocument product={product} />).toBlob()
+      const gallery = [...(product.product_images ?? [])].sort((a, b) => a.sort_order - b.sort_order).map((i) => i.image_url)
+      const images = await loadPdfImages([product.cover_image_url, ...gallery], 4)
+      const sheet: SpecSheetProduct = { ...product, attributes: product.attributes ?? product.product_attributes ?? [] }
+      const blob = await pdf(<SpecSheetDocument product={sheet} images={images} />).toBlob()
       downloadBlob(blob, `${product.slug}-spec-sheet.pdf`)
       setStatus("idle")
     } catch {

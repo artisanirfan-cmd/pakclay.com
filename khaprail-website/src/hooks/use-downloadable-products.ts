@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
-import type { SpecSheetProduct } from "@/lib/pdf/spec-sheet-document"
+import type { SpecSheetSource } from "@/components/shared/download-spec-sheet-button"
 
-export interface DownloadableProduct extends SpecSheetProduct {
+export interface DownloadableProduct extends SpecSheetSource {
   id: string
   category_id: string | null
 }
@@ -13,7 +13,7 @@ interface UseDownloadableProductsResult {
 }
 
 const COLUMNS =
-  "id, name, slug, category_id, size, thickness, finish, country_of_origin, brand, merchant, sku, availability, manufacturer, description, categories ( name )"
+  "id, name, slug, category_id, size, thickness, finish, country_of_origin, brand, merchant, sku, availability, manufacturer, description, cover_image_url, categories ( name ), product_images ( image_url, sort_order ), product_attributes ( attribute_type, value )"
 
 /** Products page for /downloads (01-SITE-MAP.md) — spec sheets + full catalog. */
 export function useDownloadableProducts(): UseDownloadableProductsResult {
