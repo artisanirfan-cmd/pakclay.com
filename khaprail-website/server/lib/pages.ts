@@ -96,6 +96,11 @@ const STATIC_META: Record<string, { title: string; description: string; full?: b
     description:
       "Call, email or WhatsApp us about clay and terracotta tiles. Visit our Lahore head office on Walton Road or our Islamabad location in Gulberg Greens.",
   },
+  "/terms": {
+    title: "Terms of Use",
+    description:
+      "The terms for using pakclay.com, the website of Pak Clay, a clay and terracotta tile manufacturer in Lahore: samples, quotes, product details and content.",
+  },
   "/search": {
     title: "Search Tiles",
     description: "Search our clay, terracotta and stone tile range.",

@@ -6,6 +6,7 @@ import { generateSummaryHandler } from "./routes/generate-summary.js"
 import { sitemapHandler } from "./routes/sitemap.js"
 import { imagesHandler } from "./routes/images.js"
 import { robotsHandler } from "./routes/robots.js"
+import { agentLinkHeaders, llmsHandler, markdownNegotiation, mcpBody, mcpHandler, serverCardHandler } from "./routes/agent.js"
 import { createPageHandler } from "./lib/pages.js"
 import { legacyRedirectMiddleware } from "./lib/legacy-redirects.js"
 import { canonicalHostMiddleware } from "./lib/host.js"
@@ -57,6 +58,13 @@ app.use(canonicalHostMiddleware)
 
 app.all("/sitemap.xml", sitemapHandler)
 app.get("/robots.txt", robotsHandler)
+// Agent-facing endpoints: llms.txt, MCP server card, the MCP server itself,
+// Markdown for agents that ask for it, and the Link header (routes/agent.ts).
+app.get("/llms.txt", llmsHandler)
+app.get("/.well-known/mcp/server-card.json", serverCardHandler)
+app.all("/mcp", mcpBody, mcpHandler)
+app.use(agentLinkHeaders)
+app.use(markdownNegotiation)
 // Product and content photos on our own domain, under SEO file names.
 app.use(imagesHandler)
 

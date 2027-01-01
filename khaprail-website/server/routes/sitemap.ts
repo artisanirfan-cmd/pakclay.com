@@ -46,6 +46,7 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/downloads" },
   { path: "/blog" },
   { path: "/contact" },
+  { path: "/terms" },
 ]
 
 function buildClient() {

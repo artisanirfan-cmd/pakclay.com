@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL, CONTACT_LOCATIONS, CONTACT_PHONES } from "@/lib/contact-info"
-import { SOCIAL_LINKS } from "@/lib/social-links"
+import { SOCIAL_URLS } from "@/lib/social-urls"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 // ---------------------------------------------------------------------------
@@ -7,7 +7,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site"
 // Three names appear on this site, and structured data must pick one legal/
 // public entity:
 //   * PAKCLAY.COM    — the site's own brand (logo, <title>, og:site_name)
-//   * Khaprail Tiles — the manufacturer the page copy describes (est. 1982)
+//   * Pak Clay       — the manufacturer the page copy describes (est. 1982);
+//                      the client confirmed this is the company name (2027-01-01)
 //   * PAKTILES.COM   — the parent group named in the footer ("Part of
 //                      PAKTILES.COM", copyright line, info@paktiles.com)
 // Until that is decided, `name` matches the site's visible branding
@@ -17,8 +18,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site"
 // Product / BlogPosting node on the site at once.
 // ---------------------------------------------------------------------------
 export const ORGANIZATION = {
-  name: SITE_NAME,
-  alternateName: "Khaprail Tiles",
+  name: "Pak Clay",
+  alternateName: SITE_NAME,
   parent: { name: "PAKTILES.COM", url: "https://paktiles.com" },
   /** The site's own lockup reads "Est. 1982 · Lahore, Pakistan" beside the name. */
   foundingDate: "1982",
@@ -48,7 +49,7 @@ function toPostalAddress(address: string) {
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "@id": ORGANIZATION_ID,
     name: ORGANIZATION.name,
     alternateName: ORGANIZATION.alternateName,
@@ -65,7 +66,7 @@ export function organizationJsonLd() {
       contactType: "customer service",
       areaServed: "PK",
     })),
-    sameAs: SOCIAL_LINKS.map((s) => s.url),
+    sameAs: SOCIAL_URLS.map((s) => s.url),
     parentOrganization: { "@type": "Organization", name: ORGANIZATION.parent.name, url: ORGANIZATION.parent.url },
   }
 }

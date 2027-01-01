@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { ClockIcon, ExternalLinkIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { NAV_LINKS } from "@/lib/nav-links"
+import { LEGAL_LINKS, NAV_LINKS } from "@/lib/nav-links"
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES, COPYRIGHT_LINE } from "@/lib/contact-info"
 import { SOCIAL_LINKS } from "@/lib/social-links"
@@ -145,6 +145,13 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-navy-foreground/15 px-4 py-4 text-center text-xs text-navy-foreground/60 sm:px-6">
+        <nav aria-label="Legal" className="mb-2 flex justify-center gap-4">
+          {LEGAL_LINKS.map((l) => (
+            <Link key={l.to} to={l.to} className="hover:text-navy-foreground">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
         {COPYRIGHT_LINE}
       </div>
     </footer>

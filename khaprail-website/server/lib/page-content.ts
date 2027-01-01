@@ -6,7 +6,9 @@ import { CHECKLIST, GUIDE_INTRO, GUIDE_TITLE, HOME_FAQS, SIZES, WHERE_WORKS } fr
 import { BRAND_INTRO, DIFFERENCE, HERITAGE, HOW_IT_WORKS, OUR_VALUES, RANGES } from "../../src/lib/about-content.js"
 import { getMergedCategoryIds } from "../../src/lib/category-membership.js"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "../../src/lib/contact-info.js"
-import { NAV_LINKS } from "../../src/lib/nav-links.js"
+import { LEGAL_LINKS, NAV_LINKS } from "../../src/lib/nav-links.js"
+import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from "../../src/lib/terms-content.js"
+import { siteJsonLd } from "./org-jsonld.js"
 import { imageAlt, publicImageUrl, sizedImageUrl } from "../../src/lib/seo/image-names.js"
 import { getCategorySeo } from "./category-seo.js"
 import { getSiteUrl } from "./site.js"
@@ -633,6 +635,16 @@ async function staticPage(pathname: string): Promise<El | null> {
             h("ol", { className: "mt-3 list-decimal pl-6" }, ...CHECKLIST.items.map((i) => h("li", { key: i }, i))),
             faqBlock(HOME_FAQS, "Tiles in Pakistan: your questions answered"),
           ),
+          ...siteJsonLd().map((d, i) => h(Fragment, { key: `ld-${i}` }, jsonLd(d))),
+          h(
+            "section",
+            { className: "mt-12 max-w-3xl" },
+            h("h2", { className: `${HEAD} mb-4 text-2xl` }, "Contact Pak Clay"),
+            h("p", null, "Email: ", a(`mailto:${CONTACT_EMAIL}`, CONTACT_EMAIL)),
+            CONTACT_PHONES.map((x) => h("p", { key: x.href }, "Phone: ", a(x.href, x.display))),
+            h("p", null, "WhatsApp: ", a("https://wa.me/923004617715", CONTACT_PHONES[0].display)),
+            CONTACT_LOCATIONS.map((x) => h("p", { key: x.label }, h("strong", null, x.label + ": "), x.address)),
+          ),
           h(
             "section",
             { className: "mt-12 max-w-3xl" },
@@ -660,6 +672,20 @@ async function staticPage(pathname: string): Promise<El | null> {
           h("h2", { className: `${HEAD} text-3xl` }, "How it works"),
           ...HOW_IT_WORKS.map((r) => h("p", { key: r.title }, h("strong", null, r.title + ". "), r.body)),
           h("p", null, a("/categories", "Browse our categories"), " or get in touch on WhatsApp for a sample."),
+        ),
+      )
+    case "/terms":
+      return page(
+        h("h1", { className: "text-center font-heading text-6xl font-semibold sm:text-7xl" }, "Terms of Use"),
+        h(
+          "div",
+          { className: "mx-auto flex max-w-3xl flex-col gap-4 py-16 text-lg text-muted-foreground" },
+          h("p", null, `Last updated ${TERMS_UPDATED}`),
+          h("p", null, TERMS_INTRO),
+          ...TERMS_SECTIONS.flatMap((t) => [
+            h("h2", { key: t.title, className: `${HEAD} mt-4 text-3xl` }, t.title),
+            ...t.body.map((b) => h("p", { key: t.title + b }, b)),
+          ]),
         ),
       )
     case "/contact":
@@ -699,7 +725,7 @@ async function staticPage(pathname: string): Promise<El | null> {
       const posts = await getPosts()
       if (!posts) return null
       return page(
-        centeredTitle("Blog", "Stories, guides, and updates from Khaprail Tiles."),
+        centeredTitle("Blog", "Stories, guides, and updates from Pak Clay."),
         h(
           "div",
           { className: "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" },
@@ -750,6 +776,27 @@ function frame(content: El): El {
       ),
     ),
     content,
+    h(
+      "footer",
+      { className: "border-t border-border bg-muted" },
+      h(
+        "div",
+        { className: "mx-auto flex max-w-7xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:px-6" },
+        h("p", null, "Pak Clay, clay and terracotta tile manufacturer, Lahore, since 1982."),
+        h(
+          "p",
+          null,
+          a(`mailto:${CONTACT_EMAIL}`, CONTACT_EMAIL, "hover:underline"),
+          CONTACT_PHONES.map((x) => h(Fragment, { key: x.href }, " | ", a(x.href, x.display, "hover:underline"))),
+        ),
+        h(
+          "nav",
+          { "aria-label": "Footer", className: "flex flex-wrap gap-x-4 gap-y-1" },
+          a("/contact", "Contact", "hover:underline"),
+          LEGAL_LINKS.map((l) => h(Fragment, { key: l.to }, a(l.to, l.label, "hover:underline"))),
+        ),
+      ),
+    ),
   )
 }
 

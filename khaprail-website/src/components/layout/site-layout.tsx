@@ -1,3 +1,4 @@
+import { WebMcpTools } from "@/components/shared/webmcp-tools"
 import { JsonLd } from "@/components/seo/json-ld"
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/organization"
 import { Suspense } from "react"
@@ -28,6 +29,7 @@ export function SiteLayout() {
       <ChatPanelProvider>
         <div className="flex min-h-svh flex-col pb-20 lg:pb-0">
           <JsonLd data={SITE_JSON_LD} />
+          <WebMcpTools />
           <SubBrandBar />
           <SiteHeader />
           <Suspense fallback={<RouteLoadingFallback />}>

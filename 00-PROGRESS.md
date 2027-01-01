@@ -971,3 +971,11 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 ## Batch 66 (2027-01-01) - dependency security fixes
 - `npm audit fix` in khaprail-website (lockfile only, no package.json change): 28 advisories (3 critical, 15 high, 10 moderate) -> 0. Vite 8.4.6, react-router 7.18.8, ws 8.23.4, undici 7.30.5, cross-spawn 7.1.2, proxy-addr 2.0.8, systeminformation 5.33.48, zod 4.6.7, qs 6.17.2. hono, @hono/node-server, MCP SDK and express-rate-limit are no longer installed (they came in through shadcn's tree).
 - Verified: tsc (app + server), vite build, server boots and serves / and /about.
+
+## Batch 67 (2027-01-01) - agent readiness (11 checks)
+- Contact: server-rendered homepage now has mailto:/tel:/WhatsApp links and a site footer on every server page (`frame()` in page-content.ts).
+- Terms: new `/terms` page (`src/pages/terms.tsx`, copy in `src/lib/terms-content.ts`, shared with server HTML), linked from the React footer and the server footer; in sitemap + STATIC_META. **DRAFT legal text - client should review.** About is linked from the footer too.
+- Structured data: `server/lib/org-jsonld.ts` adds Organization+LocalBusiness (both showrooms, hours, sameAs, offers), WebSite with SearchAction and ItemList to the homepage HTML (plus the existing FAQPage). Client-side node now `["Organization","LocalBusiness"]`, name "Pak Clay" (dropped "Khaprail Tiles" alternate). `src/lib/social-urls.ts` is the pure source of profile URLs.
+- `server/routes/agent.ts`: `/llms.txt` (live categories, fallback to RANGES), `Accept: text/markdown` for /, /about, /contact, /terms, RFC 8288 `Link` + `Vary: Accept` on page responses, `/.well-known/mcp/server-card.json`, and a real read-only MCP server at `POST /mcp` (list_categories, search_products, get_contact_details, request_sample; request_sample only returns a WhatsApp link).
+- WebMCP: `components/shared/webmcp-tools.tsx` registers 4 tools via `navigator.modelContext.registerTool` (verified with a stub).
+- robots.txt: `Content-Signal: search=yes, ai-input=yes, ai-train=no` - **client decision**, change in `server/routes/robots.ts`.

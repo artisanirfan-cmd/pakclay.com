@@ -38,6 +38,7 @@ const ProductDetail = lazy(() => import("@/pages/product-detail").then((m) => ({
 const NewArrivals = lazy(() => import("@/pages/new-arrivals").then((m) => ({ default: m.NewArrivals })))
 const BestSellers = lazy(() => import("@/pages/best-sellers").then((m) => ({ default: m.BestSellers })))
 const About = lazy(() => import("@/pages/about").then((m) => ({ default: m.About })))
+const Terms = lazy(() => import("@/pages/terms").then((m) => ({ default: m.Terms })))
 const Contact = lazy(() => import("@/pages/contact").then((m) => ({ default: m.Contact })))
 const Videos = lazy(() => import("@/pages/videos").then((m) => ({ default: m.Videos })))
 const Downloads = lazy(() => import("@/pages/downloads").then((m) => ({ default: m.Downloads })))
@@ -105,6 +106,7 @@ function App() {
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<Terms />} />
           {/* Any other URL: a real "not found" page (the server also sends a genuine HTTP 404). */}
           <Route path="*" element={<NotFound />} />
         </Route>

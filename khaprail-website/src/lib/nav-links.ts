@@ -10,3 +10,9 @@ export const NAV_LINKS = [
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
 ] as const
+
+/** Small-print pages, linked from the footer (not the main nav). */
+export const LEGAL_LINKS = [
+  { label: "About Us", to: "/about" },
+  { label: "Terms of Use", to: "/terms" },
+] as const
