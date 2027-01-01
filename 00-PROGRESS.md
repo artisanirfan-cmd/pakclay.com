@@ -979,3 +979,10 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - `server/routes/agent.ts`: `/llms.txt` (live categories, fallback to RANGES), `Accept: text/markdown` for /, /about, /contact, /terms, RFC 8288 `Link` + `Vary: Accept` on page responses, `/.well-known/mcp/server-card.json`, and a real read-only MCP server at `POST /mcp` (list_categories, search_products, get_contact_details, request_sample; request_sample only returns a WhatsApp link).
 - WebMCP: `components/shared/webmcp-tools.tsx` registers 4 tools via `navigator.modelContext.registerTool` (verified with a stub).
 - robots.txt: `Content-Signal: search=yes, ai-input=yes, ai-train=no` - **client decision**, change in `server/routes/robots.ts`.
+
+## Batch 68 — Home guide redesign (2027-01-01)
+- `khaprail-website/src/components/home/home-guide.tsx` rewritten (content unchanged, still from `home-guide-content.ts`; server HTML unchanged).
+- New layout: intro with three real facts; "Which tile works where" space picker (keyboard-accessible tabs, real product photos per space from Supabase, link to the matching category); popular sizes drawn to scale; dark checklist + showrooms band with sample/call buttons; two-column FAQ.
+- Tokens only, no entrance animations, reduced-motion safe. Checked at 1280 and 390 px, no horizontal overflow.
+- Not verified here: photo tiles (sandbox cannot reach Supabase). Spaces with no product photos hide the tile row.
+- Still to do: empty New Arrivals / From the Workshop sections on home; redeploy needed.
