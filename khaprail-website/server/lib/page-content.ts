@@ -2,7 +2,7 @@ import { Fragment, createElement as h, type ReactNode } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { BRAND_INTRO, HERITAGE, OUR_VALUES, RANGES, WHY_PAK_CLAY } from "../../src/lib/about-content.js"
+import { BRAND_INTRO, DIFFERENCE, HERITAGE, HOW_IT_WORKS, OUR_VALUES, RANGES } from "../../src/lib/about-content.js"
 import { getMergedCategoryIds } from "../../src/lib/category-membership.js"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "../../src/lib/contact-info.js"
 import { NAV_LINKS } from "../../src/lib/nav-links.js"
@@ -633,12 +633,14 @@ async function staticPage(pathname: string): Promise<El | null> {
           { className: "mx-auto flex max-w-3xl flex-col gap-6 py-16 text-lg text-muted-foreground" },
           h("h2", { className: `${HEAD} text-3xl` }, "Our Story"),
           h("p", null, BRAND_INTRO),
-          h("h2", { className: `${HEAD} text-3xl` }, "Why Choose Pak Clay"),
-          ...WHY_PAK_CLAY.map((r) => h("p", { key: r.title }, h("strong", null, r.title + ". "), r.body)),
+          h("h2", { className: `${HEAD} text-3xl` }, "The Pak Clay difference"),
+          ...DIFFERENCE.map((r) => h("p", { key: r.title }, h("strong", null, r.title + ". "), r.body)),
           h("h2", { className: `${HEAD} text-3xl` }, "What We Stand For"),
           ...OUR_VALUES.map((r) => h("p", { key: r.title }, h("strong", null, r.title + ". "), r.body)),
           h("h2", { className: `${HEAD} text-3xl` }, "What We Make"),
           ...RANGES.map((r) => h("p", { key: r.slug }, a(`/categories/${r.slug}`, r.name), " — " + r.blurb)),
+          h("h2", { className: `${HEAD} text-3xl` }, "How it works"),
+          ...HOW_IT_WORKS.map((r) => h("p", { key: r.title }, h("strong", null, r.title + ". "), r.body)),
           h("p", null, a("/categories", "Browse our categories"), " or get in touch on WhatsApp for a sample."),
         ),
       )

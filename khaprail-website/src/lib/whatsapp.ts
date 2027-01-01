@@ -3,7 +3,7 @@ const WHATSAPP_NUMBER = "923004617715"
 
 export const WHATSAPP_DISPLAY_NUMBER = "+92 300 4617715"
 
-export const DEFAULT_WHATSAPP_MESSAGE = "Hi, I'm interested in Khaprail's roof tiles."
+export const DEFAULT_WHATSAPP_MESSAGE = "Hi, I'm interested in Pak Clay's tiles."
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`

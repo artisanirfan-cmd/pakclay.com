@@ -103,7 +103,7 @@ export function SiteSearch() {
           onFocus={() => setIsOpen(true)}
           onClick={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Search khaprail, disco tile..."
+          placeholder="Search terracotta, jali, brick tile..."
           className="h-full w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
         />
       </div>

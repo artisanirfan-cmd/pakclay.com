@@ -24,6 +24,27 @@ export const WHY_PAK_CLAY: Reason[] = [
   { title: "Since 1982", body: "We have been making clay tiles in Lahore for over forty years, and the craft behind each tile has stayed the same." },
 ]
 
+/**
+ * "The Pak Clay difference" - the four reasons modelled on Ludowici's page.
+ * PENDING CLIENT CONFIRMATION: "minimal maintenance" and "timeless colour" are
+ * written in deliberately modest, material-level wording at Sylvester's
+ * request (2027-01-01); the client still has to confirm or correct them.
+ * No warranty or guarantee is stated anywhere - none has been given.
+ */
+export const DIFFERENCE: Reason[] = [
+  { title: "Custom craftsmanship", body: "Every tile is shaped and fired at our own factory in Lahore. Tell us the colour, pattern or finish you want and we make it to order." },
+  { title: "Exceptional quality", body: "We control the clay, the making and the firing ourselves, so the quality of the tile is in our own hands, not a supplier's." },
+  { title: "Minimal maintenance", body: "Clay is a hard, natural material. A clay tile needs little more than regular cleaning." },
+  { title: "Timeless colour", body: "Terracotta and clay tones are earthy and classic. They suit traditional homes and modern ones equally well." },
+]
+
+/** How buying works - only steps the site already supports. */
+export const HOW_IT_WORKS: Reason[] = [
+  { title: "Tell us what you need", body: "Message us on WhatsApp with the space, the quantity and any colour or design you have in mind." },
+  { title: "Judge a sample", body: "Ask for a sample and look at the tile in your own light before you decide." },
+  { title: "We make it for you", body: "Your order is made at our factory in Lahore, in the colour and design you chose." },
+]
+
 /** Longer values shown on About Us. */
 export const OUR_VALUES: Reason[] = [
   { title: "Authenticity", body: "Clay tile making is a craft with deep roots in Lahore and across Pakistan. We stay true to it: real clay, shaped and fired, not imitation." },

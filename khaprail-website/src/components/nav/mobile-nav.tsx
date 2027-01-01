@@ -101,7 +101,7 @@ export function MobileNav({ categories, isLoading, error }: MobileNavProps) {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") goToResultsPage()
                 }}
-                placeholder="Search khaprail, disco tile..."
+                placeholder="Search terracotta, jali, brick tile..."
                 aria-label="Search products"
                 className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
               />

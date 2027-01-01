@@ -24,7 +24,7 @@ export function DownloadCatalogButton({ collections }: DownloadCatalogButtonProp
         import("@/lib/pdf/catalog-document"),
       ])
       const blob = await pdf(<CatalogDocument collections={collections} />).toBlob()
-      downloadBlob(blob, "khaprail-tiles-catalog.pdf")
+      downloadBlob(blob, "pak-clay-catalog.pdf")
       setStatus("idle")
     } catch {
       setStatus("error")
