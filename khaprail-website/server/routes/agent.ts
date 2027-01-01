@@ -3,7 +3,7 @@ import express from "express"
 import { BRAND_INTRO, DIFFERENCE, HOW_IT_WORKS, OUR_VALUES, RANGES } from "../../src/lib/about-content.js"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "../../src/lib/contact-info.js"
 import { CHECKLIST, GUIDE_INTRO, GUIDE_TITLE, HOME_FAQS, SIZES, WHERE_WORKS } from "../../src/lib/home-guide-content.js"
-import { LEGAL_LINKS } from "../../src/lib/nav-links.js"
+import { ABOUT_LINK, LEGAL_LINKS } from "../../src/lib/nav-links.js"
 import { SOCIAL_URLS } from "../../src/lib/social-urls.js"
 import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from "../../src/lib/terms-content.js"
 import { getSiteUrl } from "../lib/site.js"
@@ -217,7 +217,7 @@ export async function llmsHandler(_req: Request, res: Response): Promise<void> {
       ...SOCIAL_URLS.map((s) => `- [${s.label}](${s.url})`),
       "",
       "## Optional",
-      ...LEGAL_LINKS.map((l) => `- [${l.label}](${site}${l.to})`),
+      ...[ABOUT_LINK, ...LEGAL_LINKS].map((l) => `- [${l.label}](${site}${l.to})`),
       "",
     ]
     llmsCache = { text: lines.join("\n"), expires: Date.now() + 10 * 60 * 1000 }

@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { CategoriesMegaMenu } from "@/components/nav/categories-mega-menu"
 import { MobileNav } from "@/components/nav/mobile-nav"
 import { SiteSearch } from "@/components/nav/site-search"
-import { NAV_LINKS } from "@/lib/nav-links"
+import { ABOUT_LINK, NAV_LINKS } from "@/lib/nav-links"
 import { useCategories } from "@/hooks/use-categories"
 import { useChatPanel } from "@/lib/chat-panel-context"
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp"
@@ -84,13 +84,18 @@ export function SiteHeader() {
         <div className="mx-auto flex h-12 max-w-7xl items-center gap-4 px-4 sm:px-6">
           <NavigationMenu className="max-w-none">
             <NavigationMenuList className="gap-3">
+              <NavigationMenuItem>
+                <NavigationMenuLink render={<Link to={ABOUT_LINK.to} />} className={NAV_ITEM_CLASS}>
+                  {ABOUT_LINK.label}
+                </NavigationMenuLink>
+              </NavigationMenuItem>
               <CategoriesMegaMenu
                 categories={categories}
                 isLoading={isLoading}
                 error={error}
                 triggerClassName={NAV_ITEM_CLASS}
               />
-              {NAV_LINKS.filter((link) => link.label !== "Home").map((link) => (
+              {NAV_LINKS.filter((link) => link.to !== "/" && link.to !== ABOUT_LINK.to).map((link) => (
                 <NavigationMenuItem key={link.to}>
                   <NavigationMenuLink render={<Link to={link.to} />} className={NAV_ITEM_CLASS}>
                     {link.label}

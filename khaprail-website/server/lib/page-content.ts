@@ -6,7 +6,7 @@ import { CHECKLIST, GUIDE_INTRO, GUIDE_TITLE, HOME_FAQS, SIZES, WHERE_WORKS } fr
 import { BRAND_INTRO, DIFFERENCE, HERITAGE, HOW_IT_WORKS, OUR_VALUES, RANGES } from "../../src/lib/about-content.js"
 import { getMergedCategoryIds } from "../../src/lib/category-membership.js"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "../../src/lib/contact-info.js"
-import { LEGAL_LINKS, NAV_LINKS } from "../../src/lib/nav-links.js"
+import { ABOUT_LINK, LEGAL_LINKS, NAV_LINKS } from "../../src/lib/nav-links.js"
 import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from "../../src/lib/terms-content.js"
 import { siteJsonLd } from "./org-jsonld.js"
 import { imageAlt, publicImageUrl, sizedImageUrl } from "../../src/lib/seo/image-names.js"
@@ -768,8 +768,9 @@ function frame(content: El): El {
         h(
           "div",
           { className: "mx-auto flex min-h-12 max-w-7xl flex-wrap items-center justify-center gap-3 px-4 sm:px-6" },
+          a(ABOUT_LINK.to, ABOUT_LINK.label, "px-2 text-lg font-medium text-navy-foreground"),
           a("/categories", "Categories", "px-2 text-lg font-medium text-navy-foreground"),
-          NAV_LINKS.filter((l) => l.to !== "/").map((l) =>
+          NAV_LINKS.filter((l) => l.to !== "/" && l.to !== ABOUT_LINK.to).map((l) =>
             h("a", { key: l.to, href: l.to, className: "px-2 text-lg font-medium text-navy-foreground" }, l.label),
           ),
         ),
@@ -793,7 +794,7 @@ function frame(content: El): El {
           "nav",
           { "aria-label": "Footer", className: "flex flex-wrap gap-x-4 gap-y-1" },
           a("/contact", "Contact", "hover:underline"),
-          LEGAL_LINKS.map((l) => h(Fragment, { key: l.to }, a(l.to, l.label, "hover:underline"))),
+          [ABOUT_LINK, ...LEGAL_LINKS].map((l) => h(Fragment, { key: l.to }, a(l.to, l.label, "hover:underline"))),
         ),
       ),
     ),

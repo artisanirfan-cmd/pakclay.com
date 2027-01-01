@@ -1021,3 +1021,9 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - `DownloadSpecSheetButton` and `use-downloadable-products.ts` now also pass cover/gallery photos and `product_attributes`, so the PDP button and every row on /downloads use the one template (all products).
 - Footer URL changed from khaprail.com.pk to pakclay.com.
 - Verified by rendering the real 12x12 terracotta copy in Node (tsx) and a no-photo/no-description product. NOT verified in a browser against live photos (sandbox cannot reach Supabase). The full-catalog PDF (`catalog-document.tsx`) is unchanged.
+
+## Batch 73 — About Us first in the menu, and in the footer (2027-01-01)
+- Header (desktop): About Us is now the first item, before the Categories mega-menu (`site-header.tsx`). Mobile drawer: About Us is the first row, above the categories (`mobile-nav.tsx`).
+- Footer: About Us is now in the Quick Links column (second, after Home), driven by `NAV_LINKS`. Removed it from `LEGAL_LINKS` so it isn't listed twice; the bottom strip keeps Terms of Use.
+- `src/lib/nav-links.ts` exports `ABOUT_LINK`. The server-rendered HTML nav (`server/lib/page-content.ts`) and `llms.txt` (`server/routes/agent.ts`) use it too, so crawlers see the same order.
+- Verified locally in Chrome (desktop order: About Us, Categories, Products, New Arrivals, Best Sellers, Videos, Downloads, Blog, Contact; mobile drawer; footer). `tsc` and `npm run build` pass. Needs a redeploy.

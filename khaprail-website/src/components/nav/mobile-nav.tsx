@@ -12,6 +12,7 @@ import {
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 import { Skeleton } from "@/components/ui/skeleton"
 import { StorageImage } from "@/components/shared/storage-image"
+import { ABOUT_LINK } from "@/lib/nav-links"
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/lib/whatsapp"
 import { getRootCategories, getCategoryChildren } from "@/lib/category-tree"
 import { useMobileDrawer } from "@/lib/mobile-drawer-context"
@@ -192,6 +193,18 @@ export function MobileNav({ categories, isLoading, error }: MobileNavProps) {
             </div>
 
             <nav className="flex flex-1 flex-col overflow-y-auto px-4 py-2">
+              <SheetClose
+                nativeButton={false}
+                render={
+                  <Link
+                    to={ABOUT_LINK.to}
+                    className="flex min-h-12 items-center border-b border-border py-2.5 text-base font-medium"
+                  />
+                }
+              >
+                {ABOUT_LINK.label}
+              </SheetClose>
+
               {isLoading ? (
                 <div className="flex flex-col gap-2 py-2">
                   {Array.from({ length: 6 }).map((_, i) => (
