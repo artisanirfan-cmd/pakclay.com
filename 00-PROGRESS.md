@@ -967,3 +967,7 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 - 22 new `content/categories/seo/<slug>.json` (terracotta wall/floor/jali, jali wall, clay, brick sub-ranges, industrial, kitchen, bathroom, stone, mosaic). "Natural and handmade / four elements" only on terracotta and clay files. Export + custom size/design are client-stated.
 - Best Sellers is computed from real sample requests (not edited).
 - Pending: client to send pictures of the mixed Wall category; "keeps top floors cooler" and maintenance/colour lines await client confirmation.
+
+## Batch 66 (2027-01-01) - dependency security fixes
+- `npm audit fix` in khaprail-website (lockfile only, no package.json change): 28 advisories (3 critical, 15 high, 10 moderate) -> 0. Vite 8.4.6, react-router 7.18.8, ws 8.23.4, undici 7.30.5, cross-spawn 7.1.2, proxy-addr 2.0.8, systeminformation 5.33.48, zod 4.6.7, qs 6.17.2. hono, @hono/node-server, MCP SDK and express-rate-limit are no longer installed (they came in through shadcn's tree).
+- Verified: tsc (app + server), vite build, server boots and serves / and /about.
