@@ -999,3 +999,10 @@ Client sent 23 keywords (Sylvester, WhatsApp): `seo/keywords-2026-12-28.json`, a
 ## Batch 69b — Picker photo fix (2027-01-01)
 - Bug: the home "Which tile works where" picker showed no photos for Outdoor (and others). It looked only at a category's own subtree, but products are filed under one leaf and cross-listed by `getMergedCategoryIds`. It now uses the same merge rule (with `useCategoryProductCounts`) as the category pages, featured first, then newest.
 - Live category pages confirm products exist for all six spaces: roof 5, living/floor 21, kitchen wall 8, outdoor 35, jali 17, pool 9.
+
+## Batch 70 — Home speed (2027-01-01)
+- Live PageSpeed (mobile, before): Performance 78, FCP 2.6 s, LCP 4.0 s, TBT 190 ms, CLS 0, SI 4.6 s; Accessibility/Best practices/SEO 100. Unused JS ~162 KiB.
+- `server/lib/pages.ts`: the server now injects a hero-image preload (`imagesrcset`/`imagesizes`, found by file name in `dist/assets`) on `/` only. LCP "resource load delay" 274 ms -> 60 ms locally.
+- `src/pages/home.tsx` + `DeferredSection`: every below-the-fold home section is now a lazy chunk with its own Suspense. Entry script 244 KB -> 143 KB (62 -> 46 KB gzip).
+- Local Lighthouse (mobile, 3 runs): 83-85 (was 82), LCP 4.2 s (was 4.7 s); desktop 99. Remaining LCP cost: the hero `<img>` only exists after React mounts. Next options: server-render the hero markup; lazy-load the header mega-menu / Base UI positioner (~67 KB raw) and the chat widget.
+- Re-run PageSpeed on the live site after redeploy to confirm.

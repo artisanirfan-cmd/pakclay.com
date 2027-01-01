@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react"
 
 // Why this exists (Lighthouse mobile: TBT 780ms, 17 long tasks, LCP 5.4s):
 // the homepage used to render all ~14 sections in ONE synchronous React
@@ -99,7 +99,7 @@ export function DeferredSection({ children, minHeight = 400, rootMargin = "700px
 
   return (
     <div ref={ref} style={ready ? undefined : { minHeight }}>
-      {ready ? children : null}
+      {ready ? <Suspense fallback={null}>{children}</Suspense> : null}
     </div>
   )
 }

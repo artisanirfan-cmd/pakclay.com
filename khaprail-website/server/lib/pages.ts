@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { stat } from "node:fs/promises"
 import path from "node:path"
 import type { NextFunction, Request, Response } from "express"
@@ -262,7 +262,27 @@ function headForRow(kind: Kind, pathname: string, row: Row): HeadMeta | null {
   return null
 }
 
+// Preload tag for the homepage hero photo (its LCP element). The <img> only
+// exists after the JS bundle runs, so without this the browser discovers the
+// photo late. Same srcset/sizes as components/home/hero.tsx + lib/hero-image.ts;
+// the files are found by name because their hashes change every build.
+const HERO_SIZES = "(min-width: 1024px) 100vw, 66vw"
+function heroPreloadTag(distDir: string): string {
+  try {
+    const files = readdirSync(path.join(distDir, "assets"))
+      .map((f) => ({ f, m: /^hero-(\d+)-[\w-]+\.webp$/.exec(f) }))
+      .filter((x): x is { f: string; m: RegExpExecArray } => x.m !== null)
+      .sort((a, b) => Number(a.m[1]) - Number(b.m[1]))
+    if (files.length === 0) return ""
+    const srcset = files.map((x) => `/assets/${x.f} ${x.m[1]}w`).join(", ")
+    return `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${srcset}" imagesizes="${HERO_SIZES}" />`
+  } catch {
+    return ""
+  }
+}
+
 export function createPageHandler(distDir: string) {
+  const heroPreload = heroPreloadTag(distDir)
   // The pristine Vite shell (no canonical, no route content), saved by
   // scripts/prerender.mjs. dist/index.html is the prerendered HOMEPAGE, so it
   // must never be used as the fallback for other URLs.
@@ -281,7 +301,7 @@ export function createPageHandler(distDir: string) {
   function sendShell(
     res: Response,
     status: number,
-    opts: { canonicalPath?: string; robots?: string; head?: HeadMeta; fullTitle?: boolean; content?: string | null } = {},
+    opts: { canonicalPath?: string; robots?: string; head?: HeadMeta; fullTitle?: boolean; content?: string | null; preloadHero?: boolean } = {},
   ): void {
     let html = readShell()
     if (opts.head) {
@@ -290,6 +310,7 @@ export function createPageHandler(distDir: string) {
       const tag = `<link rel="canonical" href="${getSiteUrl()}${opts.canonicalPath}" />`
       html = html.replace("</head>", `    ${tag}\n  </head>`)
     }
+    if (opts.preloadHero && heroPreload) html = html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n    ${heroPreload}`)
     html = injectPageContent(html, opts.content ?? null)
     if (opts.robots) res.set("X-Robots-Tag", opts.robots)
     res.status(status).type("html").set("Cache-Control", "no-cache").send(html)
@@ -353,6 +374,7 @@ export function createPageHandler(distDir: string) {
         head: { title: staticMeta.title, description: staticMeta.description, path: pathname, noindex },
         fullTitle: staticMeta.full,
         content: await renderPageContent(pathname),
+        preloadHero: pathname === "/",
       })
       return
     }

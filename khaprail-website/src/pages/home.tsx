@@ -1,21 +1,27 @@
+import { lazy } from "react"
 import { useDocumentHead } from "@/hooks/use-document-head"
 import { Hero } from "@/components/home/hero"
-import { HomeGuide } from "@/components/home/home-guide"
 import { WhyPakClay } from "@/components/home/why-pak-clay"
 import { FeaturedCategoriesRow } from "@/components/home/featured-categories-row"
-import { FeatureRow } from "@/components/home/feature-row"
-import { OffersSection } from "@/components/home/offers-section"
-import { BestSellersSection } from "@/components/home/best-sellers-section"
-import { Heritage } from "@/components/home/heritage"
-import { TrendingCategoriesGrid } from "@/components/home/trending-categories-grid"
-import { CategoryShowcase } from "@/components/home/category-showcase"
-import { LifestyleTilesSection } from "@/components/home/lifestyle-tiles-section"
-import { ShopByCategorySection } from "@/components/home/shop-by-category-section"
-import { TrendingTilesSection } from "@/components/home/trending-tiles-section"
-import { NewArrivalsSection } from "@/components/home/new-arrivals-section"
-import { VideosSection } from "@/components/home/videos-section"
-import { DownloadCta } from "@/components/home/download-cta"
 import { DeferredSection } from "@/components/shared/deferred-section"
+
+// Everything below the fold is a lazy chunk (fetched when its DeferredSection
+// mounts), so the entry script only carries the hero and the first two sections.
+const lazySection = <T extends string>(load: () => Promise<Record<T, React.ComponentType>>, name: T) =>
+  lazy(() => load().then((m) => ({ default: m[name] })))
+const HomeGuide = lazySection(() => import("@/components/home/home-guide"), "HomeGuide")
+const OffersSection = lazySection(() => import("@/components/home/offers-section"), "OffersSection")
+const FeatureRow = lazySection(() => import("@/components/home/feature-row"), "FeatureRow")
+const BestSellersSection = lazySection(() => import("@/components/home/best-sellers-section"), "BestSellersSection")
+const Heritage = lazySection(() => import("@/components/home/heritage"), "Heritage")
+const TrendingCategoriesGrid = lazySection(() => import("@/components/home/trending-categories-grid"), "TrendingCategoriesGrid")
+const CategoryShowcase = lazySection(() => import("@/components/home/category-showcase"), "CategoryShowcase")
+const LifestyleTilesSection = lazySection(() => import("@/components/home/lifestyle-tiles-section"), "LifestyleTilesSection")
+const ShopByCategorySection = lazySection(() => import("@/components/home/shop-by-category-section"), "ShopByCategorySection")
+const TrendingTilesSection = lazySection(() => import("@/components/home/trending-tiles-section"), "TrendingTilesSection")
+const NewArrivalsSection = lazySection(() => import("@/components/home/new-arrivals-section"), "NewArrivalsSection")
+const VideosSection = lazySection(() => import("@/components/home/videos-section"), "VideosSection")
+const DownloadCta = lazySection(() => import("@/components/home/download-cta"), "DownloadCta")
 
 // Section order per 10-HOMEPAGE-SPEC.md: Hero -> Featured Categories ->
 // 3-image feature row -> Best Sellers -> Trending/Categories grid ->
